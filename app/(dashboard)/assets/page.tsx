@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { useSearchParams } from "next/navigation";
 import { api } from "@/convex/_generated/api";
@@ -29,6 +29,8 @@ import {
   Thermometer,
   Filter,
   X,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AssetFormDialog } from "@/components/assets/AssetFormDialog";
@@ -51,27 +53,54 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+
+type StatusFilter = "operational" | "warning" | "critical" | "offline" | undefined;
 
 export default function AssetsPage() {
   const searchParams = useSearchParams();
   const siteIdParam = searchParams.get("siteId") as Id<"sites"> | null;
 
+  const [filterSiteId, setFilterSiteId] = useState<string>(siteIdParam || "all");
+  const [filterStatus, setFilterStatus] = useState<string>("all");
+  const [cursor, setCursor] = useState<string | undefined>(undefined);
+  const [cursorHistory, setCursorHistory] = useState<(string | undefined)[]>([]);
+
+  // Convert filter values to query args
+  const siteIdArg = filterSiteId !== "all" ? (filterSiteId as Id<"sites">) : undefined;
+  const statusArg: StatusFilter = filterStatus !== "all"
+    ? (filterStatus as StatusFilter)
+    : undefined;
+
   const sites = useQuery(api.sites.list, {});
-  const assets = useQuery(api.assets.listForGeneration, {});
+  const assetsResult = useQuery(api.assets.listPaginated, {
+    siteId: siteIdArg,
+    status: statusArg,
+    limit: 30,
+    cursor,
+  });
+  const statusCounts = useQuery(api.assets.getStatusCounts, {
+    siteId: siteIdArg,
+  });
   const deleteAsset = useMutation(api.assets.remove);
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingAsset, setEditingAsset] = useState<Doc<"assets"> | null>(null);
   const [deletingAssetId, setDeletingAssetId] = useState<Id<"assets"> | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [filterSiteId, setFilterSiteId] = useState<string>(siteIdParam || "all");
-  const [filterStatus, setFilterStatus] = useState<string>("all");
 
-  const filteredAssets = assets?.filter((asset) => {
-    if (filterSiteId !== "all" && asset.siteId !== filterSiteId) return false;
-    if (filterStatus !== "all" && asset.status !== filterStatus) return false;
-    return true;
-  });
+  // Reset pagination when filters change
+  useEffect(() => {
+    setCursor(undefined);
+    setCursorHistory([]);
+  }, [filterSiteId, filterStatus]);
+
+  const filteredAssets = assetsResult?.assets;
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -202,14 +231,14 @@ export default function AssetsPage() {
       </Card>
 
       {/* Stats Summary */}
-      {assets && (
-        <div className="grid gap-4 md:grid-cols-4">
+      {statusCounts && (
+        <div className="grid gap-4 md:grid-cols-5">
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center gap-2">
                 <Boxes className="h-5 w-5 text-muted-foreground" />
                 <div>
-                  <p className="text-2xl font-bold">{filteredAssets?.length || 0}</p>
+                  <p className="text-2xl font-bold">{statusCounts.total}</p>
                   <p className="text-sm text-muted-foreground">Total Assets</p>
                 </div>
               </div>
@@ -220,9 +249,7 @@ export default function AssetsPage() {
               <div className="flex items-center gap-2">
                 <Activity className="h-5 w-5 text-green-600" />
                 <div>
-                  <p className="text-2xl font-bold">
-                    {filteredAssets?.filter((a) => a.status === "operational").length || 0}
-                  </p>
+                  <p className="text-2xl font-bold">{statusCounts.operational}</p>
                   <p className="text-sm text-muted-foreground">Operational</p>
                 </div>
               </div>
@@ -233,9 +260,7 @@ export default function AssetsPage() {
               <div className="flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5 text-yellow-600" />
                 <div>
-                  <p className="text-2xl font-bold">
-                    {filteredAssets?.filter((a) => a.status === "warning").length || 0}
-                  </p>
+                  <p className="text-2xl font-bold">{statusCounts.warning}</p>
                   <p className="text-sm text-muted-foreground">Warning</p>
                 </div>
               </div>
@@ -246,10 +271,19 @@ export default function AssetsPage() {
               <div className="flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5 text-red-600" />
                 <div>
-                  <p className="text-2xl font-bold">
-                    {filteredAssets?.filter((a) => a.status === "critical" || a.status === "offline").length || 0}
-                  </p>
-                  <p className="text-sm text-muted-foreground">Critical/Offline</p>
+                  <p className="text-2xl font-bold">{statusCounts.critical}</p>
+                  <p className="text-sm text-muted-foreground">Critical</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center gap-2">
+                <Boxes className="h-5 w-5 text-gray-400" />
+                <div>
+                  <p className="text-2xl font-bold">{statusCounts.offline}</p>
+                  <p className="text-sm text-muted-foreground">Offline</p>
                 </div>
               </div>
             </CardContent>
@@ -258,13 +292,13 @@ export default function AssetsPage() {
       )}
 
       {/* Assets Grid */}
-      {filteredAssets === undefined ? (
+      {assetsResult === undefined ? (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
             <Skeleton key={i} className="h-80 w-full rounded-lg" />
           ))}
         </div>
-      ) : filteredAssets.length === 0 ? (
+      ) : filteredAssets?.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <Boxes className="h-12 w-12 text-muted-foreground/50 mb-4" />
@@ -305,12 +339,36 @@ export default function AssetsPage() {
                       </CardDescription>
                     </div>
                     <div className="flex flex-col gap-1 items-end shrink-0">
-                      <Badge className={getStatusColor(asset.status)}>
-                        {asset.status}
-                      </Badge>
-                      <Badge variant="outline" className={getCriticalityColor(asset.criticalityTier)}>
-                        {asset.criticalityTier}
-                      </Badge>
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Badge className={getStatusColor(asset.status)}>
+                              {asset.status}
+                            </Badge>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p className="font-medium">Operational Status</p>
+                            <p className="text-xs text-muted-foreground">Current health state of the asset</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Badge variant="outline" className={getCriticalityColor(asset.criticalityTier)}>
+                              {asset.criticalityTier} priority
+                            </Badge>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p className="font-medium">Criticality Tier</p>
+                            <p className="text-xs text-muted-foreground">
+                              {asset.criticalityTier === "critical" && "Essential to operations - requires immediate attention if issues arise"}
+                              {asset.criticalityTier === "essential" && "Important asset - should be addressed promptly"}
+                              {asset.criticalityTier === "standard" && "Standard asset - can be scheduled for routine maintenance"}
+                            </p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
                     </div>
                   </div>
                 </CardHeader>
@@ -377,28 +435,82 @@ export default function AssetsPage() {
                   {asset.conditionIndicators && (
                     <div className="flex flex-wrap gap-2 text-xs">
                       {asset.conditionIndicators.temperatureCelsius !== undefined && (
-                        <Badge variant="outline" className="gap-1">
-                          <Thermometer className="h-3 w-3" />
-                          {asset.conditionIndicators.temperatureCelsius}°C
-                        </Badge>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Badge variant="outline" className="gap-1 cursor-help">
+                                <Thermometer className="h-3 w-3" />
+                                {asset.conditionIndicators.temperatureCelsius}°C
+                              </Badge>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p className="font-medium">Operating Temperature</p>
+                              <p className="text-xs text-muted-foreground">
+                                {asset.conditionIndicators.temperatureCelsius < 45 && "Normal operating range"}
+                                {asset.conditionIndicators.temperatureCelsius >= 45 && asset.conditionIndicators.temperatureCelsius < 60 && "Elevated - monitor closely"}
+                                {asset.conditionIndicators.temperatureCelsius >= 60 && "High temperature - potential overheating risk"}
+                              </p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       )}
                       {asset.conditionIndicators.vibrationLevel !== undefined && (
-                        <Badge variant="outline" className="gap-1">
-                          <Activity className="h-3 w-3" />
-                          {asset.conditionIndicators.vibrationLevel}%
-                        </Badge>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Badge variant="outline" className="gap-1 cursor-help">
+                                <Activity className="h-3 w-3" />
+                                {asset.conditionIndicators.vibrationLevel}%
+                              </Badge>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p className="font-medium">Vibration Level</p>
+                              <p className="text-xs text-muted-foreground">
+                                {asset.conditionIndicators.vibrationLevel < 50 && "Low vibration - normal operation"}
+                                {asset.conditionIndicators.vibrationLevel >= 50 && asset.conditionIndicators.vibrationLevel < 75 && "Moderate vibration - within acceptable limits"}
+                                {asset.conditionIndicators.vibrationLevel >= 75 && "High vibration - may indicate bearing wear or misalignment"}
+                              </p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       )}
                       {asset.conditionIndicators.flowEfficiency !== undefined && (
-                        <Badge variant="outline" className="gap-1">
-                          <Gauge className="h-3 w-3" />
-                          {asset.conditionIndicators.flowEfficiency}%
-                        </Badge>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Badge variant="outline" className="gap-1 cursor-help">
+                                <Gauge className="h-3 w-3" />
+                                {asset.conditionIndicators.flowEfficiency}%
+                              </Badge>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p className="font-medium">Flow Efficiency</p>
+                              <p className="text-xs text-muted-foreground">
+                                {asset.conditionIndicators.flowEfficiency >= 95 && "Excellent - optimal flow rate"}
+                                {asset.conditionIndicators.flowEfficiency >= 85 && asset.conditionIndicators.flowEfficiency < 95 && "Good - acceptable efficiency"}
+                                {asset.conditionIndicators.flowEfficiency < 85 && "Below target - may indicate blockage or pump wear"}
+                              </p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       )}
                       {asset.conditionIndicators.leakDetected && (
-                        <Badge variant="destructive" className="gap-1">
-                          <AlertTriangle className="h-3 w-3" />
-                          Leak
-                        </Badge>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Badge variant="destructive" className="gap-1 cursor-help">
+                                <AlertTriangle className="h-3 w-3" />
+                                Leak
+                              </Badge>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p className="font-medium">Leak Detected</p>
+                              <p className="text-xs text-muted-foreground">
+                                Active leak detected - requires immediate inspection and repair
+                              </p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
                       )}
                     </div>
                   )}
@@ -435,6 +547,48 @@ export default function AssetsPage() {
               </Card>
             );
           })}
+        </div>
+      )}
+
+      {/* Pagination Controls */}
+      {assetsResult && (filteredAssets?.length ?? 0) > 0 && (
+        <div className="flex items-center justify-between border-t pt-4">
+          <p className="text-sm text-muted-foreground">
+            Showing {filteredAssets?.length ?? 0} assets
+            {!assetsResult.isDone && " (more available)"}
+          </p>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                if (cursorHistory.length > 0) {
+                  const newHistory = [...cursorHistory];
+                  const prevCursor = newHistory.pop();
+                  setCursorHistory(newHistory);
+                  setCursor(prevCursor);
+                }
+              }}
+              disabled={cursorHistory.length === 0}
+            >
+              <ChevronLeft className="h-4 w-4 mr-1" />
+              Previous
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                if (assetsResult.nextCursor) {
+                  setCursorHistory([...cursorHistory, cursor]);
+                  setCursor(assetsResult.nextCursor);
+                }
+              }}
+              disabled={assetsResult.isDone}
+            >
+              Next
+              <ChevronRight className="h-4 w-4 ml-1" />
+            </Button>
+          </div>
         </div>
       )}
 

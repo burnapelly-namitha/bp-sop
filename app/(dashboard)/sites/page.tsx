@@ -24,7 +24,10 @@ import {
   ArrowRight,
   Loader2,
   Globe,
+  Search,
+  X,
 } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SiteFormDialog } from "@/components/sites/SiteFormDialog";
 import { GlobeContainer } from "@/components/globe";
@@ -50,6 +53,20 @@ export default function SitesPage() {
   const [deletingSiteId, setDeletingSiteId] = useState<Id<"sites"> | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [showGlobe, setShowGlobe] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Filter sites based on search query
+  const filteredSites = sites?.filter((site) => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase();
+    return (
+      site.name.toLowerCase().includes(query) ||
+      site.code.toLowerCase().includes(query) ||
+      site.location.city.toLowerCase().includes(query) ||
+      site.location.state.toLowerCase().includes(query) ||
+      site.location.country.toLowerCase().includes(query)
+    );
+  });
 
   const getAssetCount = (siteId: Id<"sites">) => {
     return assets?.filter((a) => a.siteId === siteId).length || 0;
@@ -135,6 +152,34 @@ export default function SitesPage() {
         </Card>
       )}
 
+      {/* Search */}
+      <div className="flex items-center gap-4">
+        <div className="relative flex-1 max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="Search sites by name, code, city, state..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9 pr-9"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery("")}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+        {sites && (
+          <p className="text-sm text-muted-foreground whitespace-nowrap">
+            {searchQuery
+              ? `${filteredSites?.length} of ${sites.length}`
+              : `${sites.length} sites`}
+          </p>
+        )}
+      </div>
+
       {/* Sites Grid */}
       {sites === undefined ? (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -142,23 +187,29 @@ export default function SitesPage() {
             <Skeleton key={i} className="h-64 w-full rounded-lg" />
           ))}
         </div>
-      ) : sites.length === 0 ? (
+      ) : filteredSites?.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12">
             <Building2 className="h-12 w-12 text-muted-foreground/50 mb-4" />
-            <h3 className="font-medium text-lg mb-2">No sites yet</h3>
+            <h3 className="font-medium text-lg mb-2">
+              {searchQuery ? "No matching sites" : "No sites yet"}
+            </h3>
             <p className="text-muted-foreground text-center mb-4">
-              Add your first operational site to get started
+              {searchQuery
+                ? "Try adjusting your search"
+                : "Add your first operational site to get started"}
             </p>
-            <Button onClick={() => setIsDialogOpen(true)}>
-              <Plus className="mr-2 h-4 w-4" />
-              Add Site
-            </Button>
+            {!searchQuery && (
+              <Button onClick={() => setIsDialogOpen(true)}>
+                <Plus className="mr-2 h-4 w-4" />
+                Add Site
+              </Button>
+            )}
           </CardContent>
         </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {sites.map((site) => {
+          {filteredSites?.map((site) => {
             const assetCount = getAssetCount(site._id);
             return (
               <Card key={site._id} className="flex flex-col">

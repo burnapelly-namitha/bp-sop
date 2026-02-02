@@ -11,7 +11,11 @@
     "format:check": "prettier --check .",
     "prepare": "husky install || true",
     "seed": "node scripts/seed-from-csv.mjs",
-    "seed:prod": "CONVEX_URL=https://gregarious-kudu-30.convex.cloud node scripts/seed-from-csv.mjs"
+    "seed:prod": "CONVEX_URL=https://gregarious-kudu-30.convex.cloud node scripts/seed-from-csv.mjs",
+    "seed:tasks": "node scripts/seed-task-templates.mjs",
+    "seed:tasks:prod": "CONVEX_URL=https://gregarious-kudu-30.convex.cloud node scripts/seed-task-templates.mjs",
+    "recalc:statuses": "node scripts/recalculate-statuses.mjs",
+    "recalc:statuses:prod": "CONVEX_URL=https://gregarious-kudu-30.convex.cloud node scripts/recalculate-statuses.mjs"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.6",

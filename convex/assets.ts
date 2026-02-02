@@ -136,6 +136,110 @@ export const listForGeneration = query({
   },
 });
 
+/**
+ * List assets with pagination and server-side filtering
+ */
+export const listPaginated = query({
+  args: {
+    siteId: v.optional(v.id("sites")),
+    status: v.optional(statusValidator),
+    limit: v.optional(v.number()),
+    cursor: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    const limit = args.limit || 50;
+
+    // Build the query based on filters
+    let query;
+    if (args.siteId && args.status) {
+      // Both filters - use site index and filter status in memory
+      const siteId = args.siteId;
+      query = ctx.db
+        .query("assets")
+        .withIndex("by_site", (q) => q.eq("siteId", siteId));
+    } else if (args.siteId) {
+      const siteId = args.siteId;
+      query = ctx.db
+        .query("assets")
+        .withIndex("by_site", (q) => q.eq("siteId", siteId));
+    } else if (args.status) {
+      const status = args.status;
+      query = ctx.db
+        .query("assets")
+        .withIndex("by_status", (q) => q.eq("status", status));
+    } else {
+      query = ctx.db.query("assets");
+    }
+
+    // Apply pagination
+    const paginatedResult = await query.paginate({ numItems: limit, cursor: args.cursor ?? null });
+
+    // Apply secondary filter if needed (when filtering by both site and status)
+    let assets = paginatedResult.page;
+    if (args.siteId && args.status) {
+      assets = assets.filter((asset) => asset.status === args.status);
+    }
+
+    // Batch fetch all unique sites for efficiency
+    const siteIds = [...new Set(assets.map((a) => a.siteId))];
+    const sites = await Promise.all(siteIds.map((id) => ctx.db.get(id)));
+    const siteMap = new Map(siteIds.map((id, i) => [id, sites[i]]));
+
+    // Enrich with site info
+    const enrichedAssets = assets.map((asset) => {
+      const site = siteMap.get(asset.siteId);
+      return {
+        ...asset,
+        siteName: site?.name || "Unknown Site",
+        siteCode: site?.code || "N/A",
+      };
+    });
+
+    return {
+      assets: enrichedAssets,
+      nextCursor: paginatedResult.continueCursor,
+      isDone: paginatedResult.isDone,
+    };
+  },
+});
+
+/**
+ * Get asset counts by status (for stats)
+ */
+export const getStatusCounts = query({
+  args: {
+    siteId: v.optional(v.id("sites")),
+  },
+  handler: async (ctx, args) => {
+    let assets;
+    if (args.siteId) {
+      const siteId = args.siteId;
+      assets = await ctx.db
+        .query("assets")
+        .withIndex("by_site", (q) => q.eq("siteId", siteId))
+        .collect();
+    } else {
+      assets = await ctx.db.query("assets").collect();
+    }
+
+    const counts = {
+      total: assets.length,
+      operational: 0,
+      warning: 0,
+      critical: 0,
+      offline: 0,
+    };
+
+    for (const asset of assets) {
+      if (asset.status in counts) {
+        counts[asset.status as keyof typeof counts]++;
+      }
+    }
+
+    return counts;
+  },
+});
+
 // ==========================================================================
 // MUTATIONS
 // ==========================================================================
@@ -296,5 +400,61 @@ export const updateConditions = mutation({
       status,
       updatedAt: Date.now(),
     });
+  },
+});
+
+/**
+ * Recalculate statuses for all assets based on condition indicators
+ * This is useful after seeding to create varied statuses
+ */
+export const recalculateStatuses = mutation({
+  handler: async (ctx) => {
+    const assets = await ctx.db.query("assets").collect();
+    let updated = { operational: 0, warning: 0, critical: 0, offline: 0 };
+
+    for (const asset of assets) {
+      const indicators = asset.conditionIndicators || {};
+      let newStatus: "operational" | "warning" | "critical" | "offline" = "operational";
+
+      // Determine status based on conditions
+      if (indicators.leakDetected) {
+        newStatus = "critical";
+      } else if (
+        (indicators.vibrationLevel && indicators.vibrationLevel > 85) ||
+        (indicators.temperatureCelsius && indicators.temperatureCelsius > 65)
+      ) {
+        newStatus = "critical";
+      } else if (
+        (indicators.vibrationLevel && indicators.vibrationLevel > 70) ||
+        (indicators.temperatureCelsius && indicators.temperatureCelsius > 55) ||
+        (indicators.flowEfficiency && indicators.flowEfficiency < 85)
+      ) {
+        newStatus = "warning";
+      } else if (
+        asset.operatingHours > asset.maxOperatingHours * 0.95 ||
+        asset.cycles > asset.maxCycles * 0.95
+      ) {
+        newStatus = "warning";
+      }
+
+      // Randomly set some assets to offline (about 2%)
+      if (Math.random() < 0.02) {
+        newStatus = "offline";
+      }
+
+      if (newStatus !== asset.status) {
+        await ctx.db.patch(asset._id, {
+          status: newStatus,
+          updatedAt: Date.now(),
+        });
+      }
+      updated[newStatus]++;
+    }
+
+    return {
+      message: "Status recalculation complete",
+      counts: updated,
+      total: assets.length,
+    };
   },
 });
