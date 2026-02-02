@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { ChatSidebar } from "@/components/layout/chat-sidebar";
+import { ChatProvider, useChatContext } from "@/components/layout/chat-context";
 import {
   Building2,
   Boxes,
@@ -35,14 +37,10 @@ const secondaryNavigation = [
   { name: "Settings", href: "/settings", icon: Settings },
 ];
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+function DashboardContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false);
+  const { isOpen: chatOpen, setIsOpen: setChatOpen, context, sopContext } = useChatContext();
 
   return (
     <div className="flex h-screen bg-background">
@@ -129,7 +127,10 @@ export default function DashboardLayout({
       </aside>
 
       {/* Main content */}
-      <div className="flex flex-1 flex-col overflow-hidden">
+      <div className={cn(
+        "flex flex-1 flex-col overflow-hidden transition-all duration-300",
+        chatOpen ? "lg:mr-96" : ""
+      )}>
         {/* Top bar */}
         <header className="flex h-16 items-center justify-between border-b bg-card px-4 lg:px-6">
           <Button
@@ -145,7 +146,7 @@ export default function DashboardLayout({
 
           <div className="flex items-center gap-2">
             <Button
-              variant="outline"
+              variant={chatOpen ? "default" : "outline"}
               size="sm"
               onClick={() => setChatOpen(!chatOpen)}
               className="gap-2"
@@ -164,21 +165,24 @@ export default function DashboardLayout({
       </div>
 
       {/* Chat sidebar */}
-      {chatOpen && (
-        <aside className="fixed inset-y-0 right-0 z-50 w-80 border-l bg-card shadow-lg lg:static lg:shadow-none">
-          <div className="flex h-16 items-center justify-between border-b px-4">
-            <h2 className="font-semibold">SOP Assistant</h2>
-            <Button variant="ghost" size="icon" onClick={() => setChatOpen(false)}>
-              <X className="h-5 w-5" />
-            </Button>
-          </div>
-          <div className="flex flex-col items-center justify-center h-[calc(100%-4rem)] p-4 text-center text-muted-foreground">
-            <MessageSquare className="h-12 w-12 mb-4 opacity-50" />
-            <p className="text-sm">AI-powered chat assistant</p>
-            <p className="text-xs mt-2">Coming in Phase 6</p>
-          </div>
-        </aside>
-      )}
+      <ChatSidebar
+        isOpen={chatOpen}
+        onClose={() => setChatOpen(false)}
+        context={context}
+        sopContext={sopContext}
+      />
     </div>
+  );
+}
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <ChatProvider>
+      <DashboardContent>{children}</DashboardContent>
+    </ChatProvider>
   );
 }

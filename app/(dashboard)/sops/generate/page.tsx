@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useAction } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Id, Doc } from "@/convex/_generated/dataModel";
+import { useChatContext } from "@/components/layout/chat-context";
 import {
   Card,
   CardContent,
@@ -50,6 +51,17 @@ export default function GenerateSOPPage() {
   const [selectedAssetId, setSelectedAssetId] = useState<Id<"assets"> | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<Id<"taskTemplates"> | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const { setContext, setSopContext } = useChatContext();
+
+  // Set chat context for generation help
+  useEffect(() => {
+    setContext("generation");
+    setSopContext(null);
+
+    return () => {
+      setContext("general");
+    };
+  }, [setContext, setSopContext]);
 
   // Queries
   const sites = useQuery(api.sites.list, {});

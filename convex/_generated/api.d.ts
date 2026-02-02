@@ -11,6 +11,7 @@
 import type * as aiDecisionLogs from "../aiDecisionLogs.js";
 import type * as assets from "../assets.js";
 import type * as audit from "../audit.js";
+import type * as chat from "../chat.js";
 import type * as documents from "../documents.js";
 import type * as exports from "../exports.js";
 import type * as generation_agents_contextualization from "../generation/agents/contextualization.js";
@@ -40,6 +41,7 @@ declare const fullApi: ApiFromModules<{
   aiDecisionLogs: typeof aiDecisionLogs;
   assets: typeof assets;
   audit: typeof audit;
+  chat: typeof chat;
   documents: typeof documents;
   exports: typeof exports;
   "generation/agents/contextualization": typeof generation_agents_contextualization;

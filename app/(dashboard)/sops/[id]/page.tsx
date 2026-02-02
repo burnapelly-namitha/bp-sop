@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useAction } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Id, Doc } from "@/convex/_generated/dataModel";
 import { useParams } from "next/navigation";
+import { useChatContext } from "@/components/layout/chat-context";
 
 // Type definitions for SOP content
 interface SOPWarning {
@@ -106,11 +107,49 @@ export default function SOPDetailPage() {
   const params = useParams();
   const sopId = params.id as Id<"sops">;
   const [isExporting, setIsExporting] = useState(false);
+  const { setContext, setSopContext } = useChatContext();
 
   const sop = useQuery(api.sops.getWithDetails, { id: sopId });
   const aiDecisions = useQuery(api.aiDecisionLogs.listBySop, { sopId, limit: 20 });
   const aiStats = useQuery(api.aiDecisionLogs.getStats, { sopId });
   const generateHTML = useAction(api.exports.generateHTML);
+
+  // Set chat context when SOP loads
+  useEffect(() => {
+    if (sop) {
+      setContext("sop");
+      setSopContext({
+        sop: {
+          sopNumber: sop.sopNumber,
+          version: sop.version,
+          status: sop.status,
+          riskTier: sop.riskTier,
+          content: sop.content,
+        },
+        site: sop.site ? {
+          name: sop.site.name,
+          location: { city: sop.site.location.city, state: sop.site.location.state },
+        } : undefined,
+        asset: sop.asset ? {
+          name: sop.asset.name,
+          equipmentClass: sop.asset.equipmentClass,
+          manufacturer: sop.asset.manufacturer,
+          model: sop.asset.model,
+        } : undefined,
+        task: sop.task ? {
+          name: sop.task.name,
+          category: sop.task.category,
+          description: sop.task.description,
+        } : undefined,
+      });
+    }
+
+    // Reset context when leaving page
+    return () => {
+      setContext("general");
+      setSopContext(null);
+    };
+  }, [sop, setContext, setSopContext]);
 
   const handleExport = async (format: "full" | "jobaid" | "checklist") => {
     if (!sop) return;
