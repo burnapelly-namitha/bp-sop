@@ -27,7 +27,7 @@ jobs:
       - name: Build Next.js app with env vars
         env:
           NEXT_PUBLIC_CONVEX_URL: "https://gregarious-kudu-30.convex.cloud"
-          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_live_Y2xlcmsuYnAtc29wLmVtZXJnaW5ndGVjaGlubm92YXRpb24uY29tJA"
           NEXT_PUBLIC_CLERK_SIGN_IN_URL: "/sign-in"
           NEXT_PUBLIC_CLERK_SIGN_UP_URL: "/sign-up"
           NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
