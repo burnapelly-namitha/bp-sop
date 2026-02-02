@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -63,9 +64,13 @@ export default function DashboardLayout({
         {/* Logo */}
         <div className="flex h-16 items-center justify-between border-b px-4">
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
-              BP
-            </div>
+            <Image
+              src="/images/logo/BP_Helios_logo.svg"
+              alt="BP"
+              width={32}
+              height={32}
+              className="h-8 w-8"
+            />
             <span className="font-semibold">SOP Command Center</span>
           </Link>
           <Button

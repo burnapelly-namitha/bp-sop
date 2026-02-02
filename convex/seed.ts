@@ -340,7 +340,7 @@ export const seedDatabase = mutation({
         requiredCertifications: ["electrical", "nfpa_70e"],
         isSafetyCritical: true,
       },
-      // Tank Tasks
+      // Tank Tasks (legacy equipment class)
       {
         equipmentClass: "tank",
         name: "Monthly Tank Gauge Inspection",
@@ -361,6 +361,62 @@ export const seedDatabase = mutation({
         safetyTags: ["confined_space"],
         estimatedDuration: 480,
         requiredCertifications: ["tank_testing", "confined_space"],
+        isSafetyCritical: true,
+      },
+      // Underground Storage Tank Tasks
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "Monthly UST Gauge Inspection",
+        description: "Verify underground storage tank gauge readings and check for discrepancies",
+        category: "inspection",
+        defaultInterval: "monthly",
+        safetyTags: [],
+        estimatedDuration: 30,
+        requiredCertifications: ["fuel_systems"],
+        isSafetyCritical: false,
+      },
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "Annual UST Integrity Test",
+        description: "Perform comprehensive underground storage tank integrity and leak detection test per EPA regulations",
+        category: "inspection",
+        defaultInterval: "annually",
+        safetyTags: ["confined_space"],
+        estimatedDuration: 480,
+        requiredCertifications: ["tank_testing", "confined_space"],
+        isSafetyCritical: true,
+      },
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "UST Leak Detection System Check",
+        description: "Verify leak detection system functionality and sensor calibration",
+        category: "inspection",
+        defaultInterval: "monthly",
+        safetyTags: [],
+        estimatedDuration: 45,
+        requiredCertifications: ["fuel_systems"],
+        isSafetyCritical: true,
+      },
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "UST Cathodic Protection Test",
+        description: "Test cathodic protection system per EPA 40 CFR 280 requirements",
+        category: "inspection",
+        defaultInterval: "annually",
+        safetyTags: ["electrical"],
+        estimatedDuration: 120,
+        requiredCertifications: ["corrosion_testing"],
+        isSafetyCritical: true,
+      },
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "UST Overfill Prevention Inspection",
+        description: "Inspect overfill prevention equipment per EPA regulations",
+        category: "inspection",
+        defaultInterval: "annually",
+        safetyTags: [],
+        estimatedDuration: 60,
+        requiredCertifications: ["fuel_systems"],
         isSafetyCritical: true,
       },
       // Pump Tasks
@@ -427,6 +483,93 @@ export const seedDatabase = mutation({
         taskTemplates: taskTemplates.length,
       },
     };
+  },
+});
+
+/**
+ * Add underground storage tank task templates
+ */
+export const addUSTTaskTemplates = mutation({
+  handler: async (ctx) => {
+    const now = Date.now();
+
+    // Check if UST templates already exist
+    const existingUST = await ctx.db
+      .query("taskTemplates")
+      .filter((q) => q.eq(q.field("equipmentClass"), "underground_storage_tank"))
+      .first();
+
+    if (existingUST) {
+      return { message: "UST task templates already exist", added: 0 };
+    }
+
+    const ustTemplates = [
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "Monthly UST Gauge Inspection",
+        description: "Verify underground storage tank gauge readings and check for discrepancies",
+        category: "inspection",
+        defaultInterval: "monthly",
+        safetyTags: [] as string[],
+        estimatedDuration: 30,
+        requiredCertifications: ["fuel_systems"],
+        isSafetyCritical: false,
+      },
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "Annual UST Integrity Test",
+        description: "Perform comprehensive underground storage tank integrity and leak detection test per EPA regulations",
+        category: "inspection",
+        defaultInterval: "annually",
+        safetyTags: ["confined_space"],
+        estimatedDuration: 480,
+        requiredCertifications: ["tank_testing", "confined_space"],
+        isSafetyCritical: true,
+      },
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "UST Leak Detection System Check",
+        description: "Verify leak detection system functionality and sensor calibration",
+        category: "inspection",
+        defaultInterval: "monthly",
+        safetyTags: [] as string[],
+        estimatedDuration: 45,
+        requiredCertifications: ["fuel_systems"],
+        isSafetyCritical: true,
+      },
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "UST Cathodic Protection Test",
+        description: "Test cathodic protection system per EPA 40 CFR 280 requirements",
+        category: "inspection",
+        defaultInterval: "annually",
+        safetyTags: ["electrical"],
+        estimatedDuration: 120,
+        requiredCertifications: ["corrosion_testing"],
+        isSafetyCritical: true,
+      },
+      {
+        equipmentClass: "underground_storage_tank",
+        name: "UST Overfill Prevention Inspection",
+        description: "Inspect overfill prevention equipment per EPA regulations",
+        category: "inspection",
+        defaultInterval: "annually",
+        safetyTags: [] as string[],
+        estimatedDuration: 60,
+        requiredCertifications: ["fuel_systems"],
+        isSafetyCritical: true,
+      },
+    ];
+
+    for (const template of ustTemplates) {
+      await ctx.db.insert("taskTemplates", {
+        ...template,
+        createdAt: now,
+        updatedAt: now,
+      });
+    }
+
+    return { message: "UST task templates added", added: ustTemplates.length };
   },
 });
 

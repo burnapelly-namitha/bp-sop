@@ -4,6 +4,7 @@ import { action, internalAction } from "../_generated/server";
 import { v } from "convex/values";
 import { internal, api } from "../_generated/api";
 import { Id } from "../_generated/dataModel";
+// pdf-parse is imported dynamically in extractPDFText to avoid initialization issues
 
 // ==========================================================================
 // CONFIGURATION
@@ -135,61 +136,39 @@ export const processDocument = action({
 // ==========================================================================
 
 /**
- * Extract text from PDF buffer
- * Note: This is a simplified implementation. For production,
- * consider using pdf-parse or similar library
+ * Extract text from PDF buffer using pdf-parse
  */
 async function extractPDFText(buffer: Buffer): Promise<string> {
-  // Simple PDF text extraction - looks for text streams
-  // This is a basic implementation that works for simple PDFs
-  const content = buffer.toString("binary");
+  try {
+    // Import the core parser directly to avoid test file loading issue
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const pdfParse = require("pdf-parse/lib/pdf-parse.js");
 
-  // Look for text between stream markers
-  const textMatches: string[] = [];
-  const streamRegex = /stream\s*([\s\S]*?)\s*endstream/g;
-  let match;
+    // pdf-parse v1.x takes a buffer directly
+    const data = await pdfParse(buffer);
 
-  while ((match = streamRegex.exec(content)) !== null) {
-    const streamContent = match[1];
-    // Look for text operators
-    const textOps = streamContent.match(/\(([^)]*)\)\s*Tj/g);
-    if (textOps) {
-      for (const op of textOps) {
-        const textMatch = op.match(/\(([^)]*)\)/);
-        if (textMatch) {
-          textMatches.push(textMatch[1]);
-        }
-      }
+    // data.text contains the extracted text from all pages
+    let extractedText = data.text;
+
+    // Clean up the text
+    extractedText = extractedText
+      .replace(/\r\n/g, "\n")
+      .replace(/\r/g, "\n")
+      .replace(/\t/g, " ")
+      .replace(/ +/g, " ")  // Collapse multiple spaces
+      .replace(/\n{3,}/g, "\n\n")  // Collapse excessive newlines
+      .trim();
+
+    if (!extractedText || extractedText.length < 50) {
+      return `[PDF document: ${buffer.length} bytes, ${data.numpages} pages. Text extraction yielded minimal content - the PDF may contain primarily images or scanned content.]`;
     }
 
-    // Also look for TJ arrays
-    const tjArrays = streamContent.match(/\[(.*?)\]\s*TJ/g);
-    if (tjArrays) {
-      for (const arr of tjArrays) {
-        const texts = arr.match(/\(([^)]*)\)/g);
-        if (texts) {
-          textMatches.push(texts.map(t => t.slice(1, -1)).join(""));
-        }
-      }
-    }
+    console.log(`Extracted ${extractedText.length} characters from ${data.numpages} page PDF`);
+    return extractedText;
+  } catch (error) {
+    console.error("PDF parsing error:", error);
+    return `[PDF document: ${buffer.length} bytes. Error during text extraction: ${error instanceof Error ? error.message : "Unknown error"}]`;
   }
-
-  // Join extracted text
-  let extractedText = textMatches.join(" ");
-
-  // Clean up the text
-  extractedText = extractedText
-    .replace(/\\r\\n|\\n|\\r/g, "\n")
-    .replace(/\\t/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  // If we couldn't extract text, return a message
-  if (extractedText.length < 50) {
-    return `[PDF document: ${buffer.length} bytes. For full text extraction, please install pdf-parse library or convert to text format.]`;
-  }
-
-  return extractedText;
 }
 
 // ==========================================================================

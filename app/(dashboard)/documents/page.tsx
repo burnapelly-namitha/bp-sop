@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery, useMutation } from "convex/react";
+import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import {
   Card,
@@ -128,7 +128,7 @@ export default function DocumentsPage() {
               Upload Document
             </Button>
           </DialogTrigger>
-          <UploadDialog onClose={() => setIsUploadOpen(false)} />
+          {isUploadOpen && <UploadDialog onClose={() => setIsUploadOpen(false)} />}
         </Dialog>
       </div>
 
@@ -232,9 +232,7 @@ export default function DocumentsPage() {
                         {status?.label}
                       </Badge>
                       <div className="flex gap-2">
-                        <Button variant="ghost" size="icon">
-                          <Eye className="h-4 w-4" />
-                        </Button>
+                        <ViewDocumentButton documentId={doc._id} />
                         <DeleteDocumentButton documentId={doc._id} />
                       </div>
                     </div>
@@ -279,6 +277,22 @@ function UploadDialog({ onClose }: { onClose: () => void }) {
 
   const generateUploadUrl = useMutation(api.documents.generateUploadUrl);
   const createDocument = useMutation(api.documents.create);
+  const processDocument = useAction(api.generation.documentProcessor.processDocument);
+
+  const resetForm = () => {
+    setFile(null);
+    setName("");
+    setType("oem_manual");
+    setManufacturer("");
+    setEquipmentClasses([]);
+    setVersion("1.0");
+    setEffectiveDate(new Date().toISOString().split("T")[0]);
+  };
+
+  const handleClose = () => {
+    resetForm();
+    onClose();
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -318,7 +332,7 @@ function UploadDialog({ onClose }: { onClose: () => void }) {
       const { storageId } = await response.json();
 
       // Create document record
-      await createDocument({
+      const documentId = await createDocument({
         type,
         name,
         manufacturer: manufacturer || undefined,
@@ -331,7 +345,12 @@ function UploadDialog({ onClose }: { onClose: () => void }) {
         mimeType: file.type,
       });
 
-      onClose();
+      // Trigger document processing in the background
+      processDocument({ documentId }).catch((error) => {
+        console.error("Document processing failed:", error);
+      });
+
+      handleClose();
     } catch (error) {
       console.error("Upload error:", error);
       alert("Failed to upload document. Please try again.");
@@ -354,7 +373,7 @@ function UploadDialog({ onClose }: { onClose: () => void }) {
         {/* File Input */}
         <div className="space-y-2">
           <Label htmlFor="file">Document File</Label>
-          <div className="border-2 border-dashed rounded-lg p-6 text-center">
+          <div className="relative border-2 border-dashed rounded-lg p-6 text-center">
             {file ? (
               <div className="space-y-2">
                 <FileText className="h-8 w-8 mx-auto text-primary" />
@@ -471,7 +490,7 @@ function UploadDialog({ onClose }: { onClose: () => void }) {
       </div>
 
       <DialogFooter>
-        <Button variant="outline" onClick={onClose}>
+        <Button variant="outline" onClick={handleClose}>
           Cancel
         </Button>
         <Button
@@ -492,6 +511,27 @@ function UploadDialog({ onClose }: { onClose: () => void }) {
         </Button>
       </DialogFooter>
     </DialogContent>
+  );
+}
+
+function ViewDocumentButton({ documentId }: { documentId: Id<"documents"> }) {
+  const documentWithUrl = useQuery(api.documents.getWithUrl, { id: documentId });
+
+  const handleView = () => {
+    if (documentWithUrl?.url) {
+      window.open(documentWithUrl.url, "_blank");
+    }
+  };
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={handleView}
+      disabled={!documentWithUrl?.url}
+    >
+      <Eye className="h-4 w-4" />
+    </Button>
   );
 }
 

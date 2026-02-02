@@ -324,7 +324,7 @@ export default function AssetsPage() {
         </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {filteredAssets.map((asset) => {
+          {filteredAssets?.map((asset) => {
             const hoursPercent = (asset.operatingHours / asset.maxOperatingHours) * 100;
             const cyclesPercent = (asset.cycles / asset.maxCycles) * 100;
 
