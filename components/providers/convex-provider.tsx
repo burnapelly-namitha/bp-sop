@@ -5,7 +5,7 @@ import { ReactNode, useMemo } from "react";
 
 const CONVEX_URL =
   process.env.NEXT_PUBLIC_CONVEX_URL ||
-  "https://gregarious-kudu-30.convex.cloud";
+  "https://agile-puffin-715.convex.cloud";
 
 export function ConvexClientProvider({ children }: { children: ReactNode }) {
   const convex = useMemo(() => {

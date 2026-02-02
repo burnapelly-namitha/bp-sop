@@ -171,8 +171,11 @@ export const listPaginated = query({
       query = ctx.db.query("assets");
     }
 
-    // Apply pagination
-    const paginatedResult = await query.paginate({ numItems: limit, cursor: args.cursor ?? null });
+    // Apply pagination with explicit cursor handling
+    const paginationOpts = args.cursor
+      ? { numItems: limit, cursor: args.cursor }
+      : { numItems: limit, cursor: null };
+    const paginatedResult = await query.paginate(paginationOpts);
 
     // Apply secondary filter if needed (when filtering by both site and status)
     let assets = paginatedResult.page;

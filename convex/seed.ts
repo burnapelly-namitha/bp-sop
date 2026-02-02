@@ -574,6 +574,136 @@ export const addUSTTaskTemplates = mutation({
 });
 
 /**
+ * Add coordinates to existing sites that are missing them
+ * Uses approximate coordinates based on country/state
+ */
+export const addCoordinatesToSites = mutation({
+  handler: async (ctx) => {
+    // Coordinate mappings for US states and countries
+    const usStateCoordinates: Record<string, { lat: number; lng: number }> = {
+      AL: { lat: 32.377716, lng: -86.300568 },
+      AK: { lat: 58.301935, lng: -134.419740 },
+      AZ: { lat: 33.448376, lng: -112.074036 },
+      AR: { lat: 34.746613, lng: -92.288986 },
+      CA: { lat: 34.052235, lng: -118.243683 },
+      CO: { lat: 39.739236, lng: -104.990251 },
+      CT: { lat: 41.763710, lng: -72.685093 },
+      DE: { lat: 39.739071, lng: -75.539787 },
+      FL: { lat: 27.994402, lng: -81.760254 },
+      GA: { lat: 33.749027, lng: -84.388229 },
+      HI: { lat: 21.306944, lng: -157.858337 },
+      ID: { lat: 43.617775, lng: -116.199722 },
+      IL: { lat: 41.878113, lng: -87.629799 },
+      IN: { lat: 39.791000, lng: -86.148003 },
+      IA: { lat: 41.591087, lng: -93.603729 },
+      KS: { lat: 39.048191, lng: -95.677956 },
+      KY: { lat: 38.186722, lng: -84.875374 },
+      LA: { lat: 30.457069, lng: -91.187393 },
+      ME: { lat: 44.307167, lng: -69.781693 },
+      MD: { lat: 39.045753, lng: -76.641273 },
+      MA: { lat: 42.358894, lng: -71.056742 },
+      MI: { lat: 42.733635, lng: -84.555328 },
+      MN: { lat: 44.955097, lng: -93.102211 },
+      MS: { lat: 32.298690, lng: -90.184776 },
+      MO: { lat: 38.579201, lng: -92.172935 },
+      MT: { lat: 46.585709, lng: -112.018417 },
+      NE: { lat: 40.808075, lng: -96.699654 },
+      NV: { lat: 36.114647, lng: -115.172813 },
+      NH: { lat: 43.206898, lng: -71.537994 },
+      NJ: { lat: 40.058323, lng: -74.405663 },
+      NM: { lat: 35.682240, lng: -105.939728 },
+      NY: { lat: 40.712776, lng: -74.005974 },
+      NC: { lat: 35.787743, lng: -78.644257 },
+      ND: { lat: 46.825905, lng: -100.778275 },
+      OH: { lat: 39.983334, lng: -82.983330 },
+      OK: { lat: 35.492207, lng: -97.503342 },
+      OR: { lat: 44.942898, lng: -123.035096 },
+      PA: { lat: 40.273191, lng: -76.886701 },
+      RI: { lat: 41.830914, lng: -71.414963 },
+      SC: { lat: 34.000343, lng: -81.033211 },
+      SD: { lat: 44.367031, lng: -100.346405 },
+      TN: { lat: 35.517491, lng: -86.580447 },
+      TX: { lat: 29.760427, lng: -95.369804 },
+      UT: { lat: 40.758701, lng: -111.876183 },
+      VT: { lat: 44.262436, lng: -72.580536 },
+      VA: { lat: 37.540725, lng: -77.436048 },
+      WA: { lat: 47.606209, lng: -122.332069 },
+      WV: { lat: 38.336246, lng: -81.612328 },
+      WI: { lat: 43.038902, lng: -87.906471 },
+      WY: { lat: 41.140259, lng: -104.820236 },
+    };
+
+    const countryCoordinates: Record<string, { lat: number; lng: number }> = {
+      USA: { lat: 37.0902, lng: -95.7129 },
+      Canada: { lat: 56.1304, lng: -106.3468 },
+      Mexico: { lat: 23.6345, lng: -102.5528 },
+      Brazil: { lat: -14.2350, lng: -51.9253 },
+      UK: { lat: 51.5074, lng: -0.1278 },
+      Germany: { lat: 51.1657, lng: 10.4515 },
+      France: { lat: 46.2276, lng: 2.2137 },
+      Japan: { lat: 36.2048, lng: 138.2529 },
+      China: { lat: 35.8617, lng: 104.1954 },
+      Australia: { lat: -25.2744, lng: 133.7751 },
+      India: { lat: 20.5937, lng: 78.9629 },
+      UAE: { lat: 23.4241, lng: 53.8478 },
+      "Saudi Arabia": { lat: 23.8859, lng: 45.0792 },
+    };
+
+    const sites = await ctx.db.query("sites").collect();
+    let updated = 0;
+
+    for (const site of sites) {
+      // Skip sites that already have coordinates
+      if (site.location.coordinates) {
+        continue;
+      }
+
+      let coords: { lat: number; lng: number } | null = null;
+
+      // Try to get coordinates from state (for USA)
+      if (site.location.country === "USA" && site.location.state) {
+        coords = usStateCoordinates[site.location.state];
+      }
+
+      // Fall back to country coordinates
+      if (!coords && site.location.country) {
+        coords = countryCoordinates[site.location.country];
+      }
+
+      // Default to random US location if nothing found
+      if (!coords) {
+        coords = {
+          lat: 30 + Math.random() * 15,
+          lng: -120 + Math.random() * 50,
+        };
+      }
+
+      // Add some randomness to avoid overlapping markers
+      const jitter = 2; // degrees
+      coords = {
+        lat: coords.lat + (Math.random() - 0.5) * jitter,
+        lng: coords.lng + (Math.random() - 0.5) * jitter,
+      };
+
+      await ctx.db.patch(site._id, {
+        location: {
+          ...site.location,
+          coordinates: coords,
+        },
+        updatedAt: Date.now(),
+      });
+      updated++;
+    }
+
+    return {
+      message: `Added coordinates to ${updated} sites`,
+      updated,
+      total: sites.length,
+    };
+  },
+});
+
+/**
  * Clear all data (for development only)
  */
 export const clearDatabase = mutation({
