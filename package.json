@@ -9,7 +9,9 @@
     "lint": "next lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky install || true"
+    "prepare": "husky install || true",
+    "seed": "node scripts/seed-from-csv.mjs",
+    "seed:prod": "CONVEX_URL=https://gregarious-kudu-30.convex.cloud node scripts/seed-from-csv.mjs"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.6",
