@@ -1,0 +1,26 @@
+# Exclude node_modules and pnpm store
+node_modules/
+.pnpm-store/
+
+# Exclude git
+.git/
+.gitignore
+
+# Exclude editor files
+.vscode/
+.idea/
+
+# Exclude dependencies lock files (optional, but good for clean builds if using package.json only)
+# pnpm-lock.yaml
+
+# Exclude local env files
+.env
+.env.local
+.env.*
+
+# Exclude Next.js build
+.next/
+
+# Exclude other metadata
+README.md
+LICENSE

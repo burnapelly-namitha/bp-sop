@@ -1,0 +1,179 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import {
+  Building2,
+  Boxes,
+  FileText,
+  FolderOpen,
+  LayoutDashboard,
+  Menu,
+  Settings,
+  Layers,
+  BarChart3,
+  MessageSquare,
+  X,
+} from "lucide-react";
+
+const navigation = [
+  { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Sites", href: "/sites", icon: Building2 },
+  { name: "Assets", href: "/assets", icon: Boxes },
+  { name: "SOPs", href: "/sops", icon: FileText },
+  { name: "Documents", href: "/documents", icon: FolderOpen },
+  { name: "Batch Operations", href: "/batch", icon: Layers },
+  { name: "Reports", href: "/reports", icon: BarChart3 },
+];
+
+const secondaryNavigation = [
+  { name: "Settings", href: "/settings", icon: Settings },
+];
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+
+  return (
+    <div className="flex h-screen bg-background">
+      {/* Mobile sidebar backdrop */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-card border-r transition-transform lg:translate-x-0 lg:static",
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        )}
+      >
+        {/* Logo */}
+        <div className="flex h-16 items-center justify-between border-b px-4">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
+              BP
+            </div>
+            <span className="font-semibold">SOP Command Center</span>
+          </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <X className="h-5 w-5" />
+          </Button>
+        </div>
+
+        {/* Navigation */}
+        <nav className="flex-1 space-y-1 p-4">
+          {navigation.map((item) => {
+            const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  isActive
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <item.icon className="h-5 w-5" />
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Secondary navigation */}
+        <div className="border-t p-4">
+          {secondaryNavigation.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  isActive
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                <item.icon className="h-5 w-5" />
+                {item.name}
+              </Link>
+            );
+          })}
+        </div>
+      </aside>
+
+      {/* Main content */}
+      <div className="flex flex-1 flex-col overflow-hidden">
+        {/* Top bar */}
+        <header className="flex h-16 items-center justify-between border-b bg-card px-4 lg:px-6">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="lg:hidden"
+            onClick={() => setSidebarOpen(true)}
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+
+          <div className="flex-1" />
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setChatOpen(!chatOpen)}
+              className="gap-2"
+            >
+              <MessageSquare className="h-4 w-4" />
+              <span className="hidden sm:inline">SOP Assistant</span>
+            </Button>
+            <ThemeToggle />
+          </div>
+        </header>
+
+        {/* Page content */}
+        <main className="flex-1 overflow-auto">
+          <div className="container mx-auto p-4 lg:p-6">{children}</div>
+        </main>
+      </div>
+
+      {/* Chat sidebar */}
+      {chatOpen && (
+        <aside className="fixed inset-y-0 right-0 z-50 w-80 border-l bg-card shadow-lg lg:static lg:shadow-none">
+          <div className="flex h-16 items-center justify-between border-b px-4">
+            <h2 className="font-semibold">SOP Assistant</h2>
+            <Button variant="ghost" size="icon" onClick={() => setChatOpen(false)}>
+              <X className="h-5 w-5" />
+            </Button>
+          </div>
+          <div className="flex flex-col items-center justify-center h-[calc(100%-4rem)] p-4 text-center text-muted-foreground">
+            <MessageSquare className="h-12 w-12 mb-4 opacity-50" />
+            <p className="text-sm">AI-powered chat assistant</p>
+            <p className="text-xs mt-2">Coming in Phase 6</p>
+          </div>
+        </aside>
+      )}
+    </div>
+  );
+}

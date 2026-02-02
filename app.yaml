@@ -1,0 +1,16 @@
+runtime: nodejs20
+service: bp-sop
+instance_class: F1
+
+env_variables:
+  NEXT_PUBLIC_CONVEX_URL: "https://gregarious-kudu-30.convex.cloud"
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "YOUR_PUBLISHABLE_KEY"
+  NEXT_PUBLIC_CLERK_SIGN_IN_URL: "/sign-in"
+  NEXT_PUBLIC_CLERK_SIGN_UP_URL: "/sign-up"
+  GOOGLE_GENERATIVE_AI_API_KEY: "PLACEHOLDER_GOOGLE_GENERATIVE_AI_API_KEY"
+  CLERK_SECRET_KEY: "PLACEHOLDER_CLERK_SECRET_KEY"
+  NODE_ENV: "production"
+
+handlers:
+  - url: /.*
+    script: auto

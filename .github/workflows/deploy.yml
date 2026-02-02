@@ -1,0 +1,76 @@
+name: Deploy to Google App Engine
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build Next.js app with env vars
+        env:
+          NEXT_PUBLIC_CONVEX_URL: "https://gregarious-kudu-30.convex.cloud"
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_CLERK_SIGN_IN_URL: "/sign-in"
+          NEXT_PUBLIC_CLERK_SIGN_UP_URL: "/sign-up"
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+          NODE_ENV: "production"
+        run: |
+          echo "Setting environment variables..."
+          echo "Building with Next.js..."
+          pnpm run build
+          echo "✓ Build complete"
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy to App Engine
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+        run: |
+          # Create a temporary app.yaml with properly escaped environment variables using Node.js
+          node scripts/create-app.mjs
+
+          # Deploy with the temporary file
+          gcloud app deploy app-temp.yaml --project=${{ secrets.GCP_PROJECT_ID }} --quiet
+
+          # Clean up
+          rm app-temp.yaml
+
+      - name: Deploy Dispatch Rules
+        env:
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+        run: |
+          echo "Deploying dispatch rules for custom domain routing..."
+          gcloud app deploy dispatch.yaml --project=${{ secrets.GCP_PROJECT_ID }} --quiet
+          echo "✓ Dispatch rules deployed"
+
+      - name: Output deployment URL
+        run: |
+          echo "🚀 Deployment complete!"
+          echo "Service URL: https://bp-sop-dot-${{ secrets.GCP_PROJECT_ID }}.appspot.com"
+          echo "Custom domain: bp-sop.emergingtechinnovation.com"

@@ -1,0 +1,21 @@
+dispatch:
+  # bp-sop service
+  - url: "www.bp-sop.emergingtechinnovation.com/*"
+    service: bp-sop
+  - url: "bp-sop.emergingtechinnovation.com/*"
+    service: bp-sop
+  # bp-co service
+  - url: "www.bp-co.emergingtechinnovation.com/*"
+    service: bp-co
+  - url: "bp-co.emergingtechinnovation.com/*"
+    service: bp-co
+  # skus service
+  - url: "www.skus.emergingtechinnovation.com/*"
+    service: skus
+  - url: "skus.emergingtechinnovation.com/*"
+    service: skus
+  # default service (root domain)
+  - url: "www.emergingtechinnovation.com/*"
+    service: eti-starter-project
+  - url: "emergingtechinnovation.com/*"
+    service: eti-starter-project

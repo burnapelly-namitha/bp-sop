@@ -1,0 +1,201 @@
+Site_ID,Location,Country,State_Province,Climate_Zone,Site_Type,Operating_Hours,Daily_Throughput_Gallons,Number_of_Dispensers,Fleet_Services,DEF_Available,Regulatory_Jurisdiction,Staff_Count,Site_Manager
+SITE-0001,"City_4, NY",USA,NY,Polar/Cold,Highway Travel Center,24/7,53562,8,Yes,Yes,EPA + NY DEP (Strict),15,Manager_53
+SITE-0002,"City_12, MO",USA,MO,Continental,Truck Stop,24/7,90564,12,Yes,Yes,EPA + MO Environmental,12,Manager_120
+SITE-0003,"City_78, IN",USA,IN,Polar/Cold,Urban Fuel Station,Extended (18-20 hrs),27400,6,No,No,EPA + IN Environmental,13,Manager_280
+SITE-0004,"City_29, AZ",USA,AZ,Temperate,Highway Travel Center,Extended (18-20 hrs),50288,7,Yes,Yes,EPA + AZ Environmental,14,Manager_82
+SITE-0005,"City_44, AZ",USA,AZ,Temperate,Urban Fuel Station,24/7,87499,10,No,Yes,EPA + AZ Environmental,17,Manager_195
+SITE-0006,"City_7, Mexico",Mexico,,Tropical,Fleet Fueling,24/7,31714,7,Yes,Yes,LATAM Regional,16,Manager_236
+SITE-0007,"City_35, South Africa",South Africa,,Continental,Urban Fuel Station,Standard (12-16 hrs),25326,6,Yes,Yes,Local Environmental Authority,8,
+SITE-0008,"City_81, MI",USA,MI,Tropical,Urban Fuel Station,Standard (12-16 hrs),30484,8,No,Yes,EPA + MI Environmental,7,Manager_36
+SITE-0009,"City_3, Canada",Canada,,Continental,Highway Travel Center,Standard (12-16 hrs),41406,8,Yes,Yes,Environment Canada,7,Manager_120
+SITE-0010,"City_49, NY",USA,NY,Tropical,Urban Fuel Station,Extended (18-20 hrs),61639,10,Yes,Yes,EPA + NY DEP (Strict),14,Manager_190
+SITE-0011,"City_23, France",France,,Temperate,Fleet Fueling,24/7,44630,6,Yes,Yes,EU Environmental Directive,13,Manager_88
+SITE-0012,"City_94, MO",USA,MO,Polar/Cold,Urban Fuel Station,Standard (12-16 hrs),12609,4,Yes,Yes,EPA + MO Environmental,8,Manager_286
+SITE-0013,"City_15, France",France,,Temperate,Urban Fuel Station,24/7,62106,10,Yes,Yes,EU Environmental Directive,12,Manager_17
+SITE-0014,"City_21, Australia",Australia,,Temperate,Highway Travel Center,Extended (18-20 hrs),57125,7,Yes,Yes,APAC Regional,9,Manager_291
+SITE-0015,"City_28, NJ",USA,NJ,Temperate,Urban Fuel Station,Standard (12-16 hrs),59131,8,Yes,Yes,EPA + NJ Environmental,10,Manager_136
+SITE-0016,"City_9, UK",UK,,Temperate,Truck Stop,24/7,81940,9,Yes,Yes,EU Environmental Directive,20,Manager_300
+SITE-0017,"City_75, AZ",USA,AZ,Temperate,Highway Travel Center,Extended (18-20 hrs),28590,7,Yes,Yes,EPA + AZ Environmental,9,Manager_47
+SITE-0018,"City_49, Mexico",Mexico,,Tropical,Fleet Fueling,Standard (12-16 hrs),35013,6,Yes,Yes,LATAM Regional,6,Manager_217
+SITE-0019,"City_9, WI",USA,WI,Temperate,Urban Fuel Station,24/7,22616,7,Yes,Yes,EPA + WI Environmental,19,Manager_284
+SITE-0020,"City_1, India",India,,Temperate,Fleet Fueling,Extended (18-20 hrs),56739,8,Yes,Yes,APAC Regional,13,Manager_137
+SITE-0021,"City_50, France",France,,Temperate,Fleet Fueling,Standard (12-16 hrs),38493,8,Yes,Yes,EU Environmental Directive,7,Manager_233
+SITE-0022,"City_93, CA",USA,CA,Dry/Arid,Urban Fuel Station,24/7,64937,10,No,No,EPA + CA DEP (Strict),14,Manager_55
+SITE-0023,"City_82, MI",USA,MI,Temperate,Urban Fuel Station,Extended (18-20 hrs),15533,6,No,Yes,EPA + MI Environmental,9,Manager_83
+SITE-0024,"City_35, Canada",Canada,,Continental,Airport Fuel Facility,Extended (18-20 hrs),28215,8,No,Yes,Environment Canada,12,Manager_10
+SITE-0025,"City_47, NY",USA,NY,Temperate,Urban Fuel Station,24/7,37651,7,No,Yes,EPA + NY DEP (Strict),15,Manager_41
+SITE-0026,"City_94, FL",USA,FL,Temperate,Highway Travel Center,Standard (12-16 hrs),159204,11,Yes,Yes,EPA + FL Environmental,9,Manager_66
+SITE-0027,"City_43, Mexico",Mexico,,Temperate,Truck Stop,Extended (18-20 hrs),58373,7,Yes,Yes,LATAM Regional,9,Manager_217
+SITE-0028,"City_14, Mexico",Mexico,,Dry/Arid,Fleet Fueling,24/7,21043,8,Yes,Yes,LATAM Regional,15,Manager_205
+SITE-0029,"City_57, VA",USA,VA,Dry/Arid,Highway Travel Center,Standard (12-16 hrs),38553,8,Yes,Yes,EPA + VA Environmental,6,Manager_174
+SITE-0030,"City_2, Canada",Canada,,Temperate,Urban Fuel Station,Standard (12-16 hrs),26847,8,No,Yes,Environment Canada,9,Manager_37
+SITE-0031,"City_46, Japan",Japan,,Dry/Arid,Fleet Fueling,Standard (12-16 hrs),22698,8,Yes,Yes,APAC Regional,,
+SITE-0032,"City_43, TX",USA,TX,Temperate,Urban Fuel Station,Standard (12-16 hrs),29934,6,No,Yes,EPA + TX Environmental,7,Manager_110
+SITE-0033,"City_17, MO",USA,MO,Continental,Urban Fuel Station,Extended (18-20 hrs),42443,8,No,No,EPA + MO Environmental,12,Manager_125
+SITE-0034,"City_31, Brazil",Brazil,,Temperate,Highway Travel Center,Extended (18-20 hrs),58051,7,Yes,Yes,LATAM Regional,8,Manager_182
+SITE-0035,"City_53, AZ",USA,AZ,Continental,Urban Fuel Station,24/7,43297,7,No,No,EPA + AZ Environmental,12,Manager_51
+SITE-0036,"City_4, Mexico",Mexico,,Tropical,Urban Fuel Station,Standard (12-16 hrs),23656,7,No,No,LATAM Regional,5,Manager_98
+SITE-0037,"City_35, Mexico",Mexico,,Temperate,Urban Fuel Station,24/7,59470,7,Yes,Yes,LATAM Regional,14,Manager_128
+SITE-0038,"City_57, FL",USA,FL,Polar/Cold,Fleet Fueling,24/7,113331,12,Yes,Yes,EPA + FL Environmental,20,Manager_48
+SITE-0039,"City_49, Mexico",Mexico,,Temperate,Highway Travel Center,24/7,180000,9,Yes,Yes,LATAM Regional,19,Manager_206
+SITE-0040,"City_4, UK",UK,,Temperate,Truck Stop,24/7,38417,6,Yes,Yes,EU Environmental Directive,18,Manager_233
+SITE-0041,"City_55, MI",USA,MI,Continental,Airport Fuel Facility,Standard (12-16 hrs),33709,8,No,Yes,EPA + MI Environmental,9,Manager_250
+SITE-0042,"City_25, PA",USA,PA,Continental,Highway Travel Center,Extended (18-20 hrs),56624,7,Yes,Yes,EPA + PA Environmental,8,Manager_278
+SITE-0043,"City_4, Canada",Canada,,Polar/Cold,Truck Stop,24/7,52999,8,Yes,Yes,Environment Canada,12,Manager_258
+SITE-0044,"City_34, Spain",Spain,,Dry/Arid,Fleet Fueling,24/7,104585,9,Yes,Yes,EU Environmental Directive,,Manager_96
+SITE-0045,"City_5, Germany",Germany,,Temperate,Fleet Fueling,Extended (18-20 hrs),20426,8,Yes,Yes,EU Environmental Directive,,Manager_207
+SITE-0046,"City_8, France",France,,Temperate,Urban Fuel Station,Extended (18-20 hrs),83216,12,No,No,EU Environmental Directive,12,
+SITE-0047,"City_6, Mexico",Mexico,,Temperate,Urban Fuel Station,Extended (18-20 hrs),41746,7,Yes,Yes,LATAM Regional,12,Manager_134
+SITE-0048,"City_14, Canada",Canada,,Dry/Arid,Urban Fuel Station,Extended (18-20 hrs),40364,8,Yes,Yes,Environment Canada,9,Manager_68
+SITE-0049,"City_43, Canada",Canada,,Dry/Arid,Truck Stop,Standard (12-16 hrs),21250,8,Yes,Yes,Environment Canada,7,Manager_38
+SITE-0050,"City_59, CA",USA,CA,Temperate,Highway Travel Center,24/7,29706,8,Yes,Yes,EPA + CA DEP (Strict),13,
+SITE-0051,"City_14, Canada",Canada,,Continental,Urban Fuel Station,Standard (12-16 hrs),82294,12,No,No,Environment Canada,7,Manager_126
+SITE-0052,"City_37, VA",USA,VA,Temperate,Highway Travel Center,24/7,59710,6,Yes,Yes,EPA + VA Environmental,20,Manager_271
+SITE-0053,"City_1, South Africa",South Africa,,Continental,Urban Fuel Station,Extended (18-20 hrs),22854,8,Yes,Yes,Local Environmental Authority,10,Manager_54
+SITE-0054,"City_9, Canada",Canada,,Continental,Urban Fuel Station,24/7,98398,10,No,No,Environment Canada,13,Manager_80
+SITE-0055,"City_18, Canada",Canada,,Continental,Truck Stop,Extended (18-20 hrs),14594,5,Yes,Yes,Environment Canada,13,Manager_136
+SITE-0056,"City_63, IN",USA,IN,Dry/Arid,Highway Travel Center,24/7,27158,7,Yes,Yes,EPA + IN Environmental,12,Manager_217
+SITE-0057,"City_18, Australia",Australia,,Continental,Urban Fuel Station,Extended (18-20 hrs),20823,6,Yes,Yes,APAC Regional,,Manager_135
+SITE-0058,"City_95, IL",USA,IL,Temperate,Truck Stop,Standard (12-16 hrs),35041,7,Yes,Yes,EPA + IL Environmental,8,Manager_58
+SITE-0059,"City_89, FL",USA,FL,Temperate,Truck Stop,Standard (12-16 hrs),37613,6,Yes,Yes,EPA + FL Environmental,7,Manager_76
+SITE-0060,"City_17, AZ",USA,AZ,Dry/Arid,Highway Travel Center,24/7,148568,8,Yes,Yes,EPA + AZ Environmental,12,Manager_108
+SITE-0061,"City_44, Canada",Canada,,Polar/Cold,Urban Fuel Station,Standard (12-16 hrs),11632,4,No,No,Environment Canada,7,Manager_209
+SITE-0062,"City_96, WI",USA,WI,Polar/Cold,Highway Travel Center,Standard (12-16 hrs),78301,9,Yes,Yes,EPA + WI Environmental,6,Manager_91
+SITE-0063,"City_4, AZ",USA,AZ,Dry/Arid,Fleet Fueling,Extended (18-20 hrs),27123,6,Yes,Yes,EPA + AZ Environmental,10,Manager_211
+SITE-0064,"City_35, GA",USA,GA,Continental,Urban Fuel Station,24/7,41132,6,No,No,EPA + GA Environmental,13,Manager_20
+SITE-0065,"City_31, Brazil",Brazil,,Temperate,Truck Stop,Extended (18-20 hrs),24888,6,Yes,Yes,LATAM Regional,11,Manager_117
+SITE-0066,"City_15, France",France,,Polar/Cold,Urban Fuel Station,Extended (18-20 hrs),61454,8,No,Yes,EU Environmental Directive,11,Manager_36
+SITE-0067,"City_50, Japan",Japan,,Continental,Highway Travel Center,Extended (18-20 hrs),92200,10,Yes,Yes,APAC Regional,12,Manager_275
+SITE-0068,"City_22, India",India,,Dry/Arid,Urban Fuel Station,Standard (12-16 hrs),27897,6,No,Yes,APAC Regional,7,Manager_136
+SITE-0069,"City_14, TX",USA,TX,Continental,Airport Fuel Facility,Standard (12-16 hrs),30864,8,No,No,EPA + TX Environmental,10,Manager_224
+SITE-0070,"City_66, WI",USA,WI,Temperate,Truck Stop,Extended (18-20 hrs),25138,6,Yes,Yes,EPA + WI Environmental,12,Manager_23
+SITE-0071,"City_46, Germany",Germany,,Temperate,Urban Fuel Station,Standard (12-16 hrs),23873,7,No,Yes,EU Environmental Directive,,Manager_276
+SITE-0072,"City_47, OH",USA,OH,Dry/Arid,Truck Stop,Standard (12-16 hrs),36123,7,Yes,Yes,EPA + OH Environmental,,Manager_170
+SITE-0073,"City_41, WI",USA,WI,Dry/Arid,Truck Stop,Standard (12-16 hrs),28001,8,Yes,Yes,EPA + WI Environmental,10,Manager_260
+SITE-0074,"City_86, MI",USA,MI,Dry/Arid,Urban Fuel Station,Standard (12-16 hrs),41039,7,No,No,EPA + MI Environmental,10,Manager_66
+SITE-0075,"City_13, Japan",Japan,,Polar/Cold,Truck Stop,24/7,24378,7,Yes,Yes,APAC Regional,18,Manager_90
+SITE-0076,"City_40, Canada",Canada,,Continental,Highway Travel Center,Extended (18-20 hrs),82130,12,Yes,Yes,Environment Canada,12,Manager_156
+SITE-0077,"City_27, MI",USA,MI,Tropical,Urban Fuel Station,Extended (18-20 hrs),24115,7,No,No,EPA + MI Environmental,12,Manager_239
+SITE-0078,"City_29, Canada",Canada,,Polar/Cold,Urban Fuel Station,Extended (18-20 hrs),35280,7,No,Yes,Environment Canada,12,Manager_87
+SITE-0079,"City_43, South Africa",South Africa,,Tropical,Highway Travel Center,Standard (12-16 hrs),37865,6,Yes,Yes,Local Environmental Authority,10,Manager_172
+SITE-0080,"City_6, Canada",Canada,,Polar/Cold,Truck Stop,Extended (18-20 hrs),65519,9,Yes,Yes,Environment Canada,9,Manager_76
+SITE-0081,"City_2, UK",UK,,Temperate,Highway Travel Center,Standard (12-16 hrs),74626,8,Yes,Yes,EU Environmental Directive,8,Manager_38
+SITE-0082,"City_54, MA",USA,MA,Polar/Cold,Urban Fuel Station,Extended (18-20 hrs),107974,12,No,Yes,EPA + MA DEP (Strict),13,Manager_205
+SITE-0083,"City_19, GA",USA,GA,Temperate,Airport Fuel Facility,24/7,67478,8,No,No,EPA + GA Environmental,13,Manager_113
+SITE-0084,"City_12, Canada",Canada,,Continental,Truck Stop,Standard (12-16 hrs),12257,6,Yes,Yes,Environment Canada,5,Manager_63
+SITE-0085,"City_18, MA",USA,MA,Continental,Fleet Fueling,Extended (18-20 hrs),56680,7,Yes,Yes,EPA + MA DEP (Strict),12,Manager_227
+SITE-0086,"City_40, Australia",Australia,,Tropical,Urban Fuel Station,24/7,88079,12,No,No,APAC Regional,20,Manager_82
+SITE-0087,"City_58, TN",USA,TN,Temperate,Fleet Fueling,Standard (12-16 hrs),44558,7,Yes,Yes,EPA + TN Environmental,10,Manager_267
+SITE-0088,"City_81, TN",USA,TN,Temperate,Highway Travel Center,Extended (18-20 hrs),34480,6,Yes,Yes,EPA + TN Environmental,8,Manager_121
+SITE-0089,"City_18, Australia",Australia,,Continental,Truck Stop,Extended (18-20 hrs),90195,10,Yes,Yes,APAC Regional,12,Manager_78
+SITE-0090,"City_50, GA",USA,GA,Temperate,Airport Fuel Facility,24/7,43803,8,No,Yes,EPA + GA Environmental,15,
+SITE-0091,"City_27, Mexico",Mexico,,Dry/Arid,Urban Fuel Station,Standard (12-16 hrs),22098,7,No,No,LATAM Regional,8,
+SITE-0092,"City_27, Australia",Australia,,Temperate,Fleet Fueling,Standard (12-16 hrs),30263,7,Yes,Yes,APAC Regional,9,Manager_11
+SITE-0093,"City_49, MD",USA,MD,Dry/Arid,Highway Travel Center,24/7,88736,11,Yes,Yes,EPA + MD Environmental,,Manager_200
+SITE-0094,"City_69, AZ",USA,AZ,Temperate,Urban Fuel Station,Extended (18-20 hrs),61494,12,No,No,EPA + AZ Environmental,9,Manager_140
+SITE-0095,"City_63, AZ",USA,AZ,Temperate,Fleet Fueling,Standard (12-16 hrs),27118,6,Yes,Yes,EPA + AZ Environmental,10,Manager_208
+SITE-0096,"City_47, Japan",Japan,,Dry/Arid,Urban Fuel Station,Extended (18-20 hrs),80875,9,Yes,Yes,APAC Regional,9,Manager_274
+SITE-0097,"City_51, CA",USA,CA,Polar/Cold,Urban Fuel Station,Standard (12-16 hrs),10504,6,Yes,Yes,EPA + CA DEP (Strict),5,Manager_220
+SITE-0098,"City_60, PA",USA,PA,Dry/Arid,Urban Fuel Station,Extended (18-20 hrs),34424,6,No,Yes,EPA + PA Environmental,,Manager_109
+SITE-0099,"City_42, MA",USA,MA,Continental,Highway Travel Center,24/7,124623,10,Yes,Yes,EPA + MA DEP (Strict),18,Manager_216
+SITE-0100,"City_11, NC",USA,NC,Dry/Arid,Urban Fuel Station,Extended (18-20 hrs),29982,7,Yes,Yes,EPA + NC Environmental,,Manager_180
+SITE-0101,"City_84, GA",USA,GA,Temperate,Truck Stop,Standard (12-16 hrs),26050,6,Yes,Yes,EPA + GA Environmental,10,
+SITE-0102,"City_32, CA",USA,CA,Continental,Highway Travel Center,Standard (12-16 hrs),17699,4,Yes,Yes,EPA + CA DEP (Strict),9,Manager_65
+SITE-0103,"City_31, Brazil",Brazil,,Continental,Truck Stop,Standard (12-16 hrs),33948,8,Yes,Yes,LATAM Regional,6,Manager_132
+SITE-0104,"City_22, VA",USA,VA,Temperate,Urban Fuel Station,Extended (18-20 hrs),31806,8,No,Yes,EPA + VA Environmental,13,Manager_84
+SITE-0105,"City_14, MI",USA,MI,Continental,Urban Fuel Station,Extended (18-20 hrs),51325,8,Yes,Yes,EPA + MI Environmental,,Manager_193
+SITE-0106,"City_92, WA",USA,WA,Temperate,Urban Fuel Station,24/7,43772,6,No,Yes,EPA + WA Environmental,15,Manager_155
+SITE-0107,"City_16, WI",USA,WI,Temperate,Urban Fuel Station,Standard (12-16 hrs),22835,8,No,No,EPA + WI Environmental,7,Manager_190
+SITE-0108,"City_65, FL",USA,FL,Dry/Arid,Urban Fuel Station,Standard (12-16 hrs),29422,8,No,No,EPA + FL Environmental,8,Manager_55
+SITE-0109,"City_47, AZ",USA,AZ,Temperate,Urban Fuel Station,24/7,83904,11,No,No,EPA + AZ Environmental,18,Manager_268
+SITE-0110,"City_79, NC",USA,NC,Dry/Arid,Urban Fuel Station,Extended (18-20 hrs),16551,6,Yes,Yes,EPA + NC Environmental,11,Manager_138
+SITE-0111,"City_32, NJ",USA,NJ,Temperate,Airport Fuel Facility,Extended (18-20 hrs),37388,6,Yes,Yes,EPA + NJ Environmental,11,Manager_238
+SITE-0112,"City_79, MD",USA,MD,Polar/Cold,Fleet Fueling,Standard (12-16 hrs),22057,8,Yes,Yes,EPA + MD Environmental,5,Manager_167
+SITE-0113,"City_63, IL",USA,IL,Dry/Arid,Urban Fuel Station,Extended (18-20 hrs),49860,6,Yes,Yes,EPA + IL Environmental,10,Manager_142
+SITE-0114,"City_36, Germany",Germany,,Temperate,Urban Fuel Station,Extended (18-20 hrs),41130,6,No,Yes,EU Environmental Directive,9,Manager_209
+SITE-0115,"City_72, TN",USA,TN,Temperate,Urban Fuel Station,24/7,53271,6,No,Yes,EPA + TN Environmental,19,Manager_9
+SITE-0116,"City_38, FL",USA,FL,Dry/Arid,Airport Fuel Facility,24/7,13401,4,No,No,EPA + FL Environmental,15,Manager_298
+SITE-0117,"City_61, VA",USA,VA,Temperate,Urban Fuel Station,Extended (18-20 hrs),49905,8,No,No,EPA + VA Environmental,11,Manager_282
+SITE-0118,"City_22, Australia",Australia,,Polar/Cold,Truck Stop,24/7,86244,10,Yes,Yes,APAC Regional,16,Manager_119
+SITE-0119,"City_8, Japan",Japan,,Dry/Arid,Fleet Fueling,Standard (12-16 hrs),38252,8,Yes,Yes,APAC Regional,5,Manager_95
+SITE-0120,"City_28, OH",USA,OH,Continental,Urban Fuel Station,Extended (18-20 hrs),33077,8,Yes,Yes,EPA + OH Environmental,13,Manager_269
+SITE-0121,"City_39, France",France,,Temperate,Urban Fuel Station,Standard (12-16 hrs),9654,5,No,No,EU Environmental Directive,6,Manager_185
+SITE-0122,"City_39, IL",USA,IL,Temperate,Truck Stop,Extended (18-20 hrs),45092,6,Yes,Yes,EPA + IL Environmental,9,Manager_28
+SITE-0123,"City_36, Canada",Canada,,Temperate,Fleet Fueling,Standard (12-16 hrs),31460,7,Yes,Yes,Environment Canada,6,Manager_252
+SITE-0124,"City_7, Mexico",Mexico,,Tropical,Truck Stop,Standard (12-16 hrs),59507,6,Yes,Yes,LATAM Regional,8,Manager_175
+SITE-0125,"City_7, IL",USA,IL,Dry/Arid,Fleet Fueling,Extended (18-20 hrs),49297,7,Yes,Yes,EPA + IL Environmental,11,Manager_34
+SITE-0126,"City_26, Germany",Germany,,Temperate,Highway Travel Center,Extended (18-20 hrs),76756,11,Yes,Yes,EU Environmental Directive,13,Manager_78
+SITE-0127,"City_10, Germany",Germany,,Dry/Arid,Urban Fuel Station,Extended (18-20 hrs),89846,12,No,Yes,EU Environmental Directive,8,Manager_61
+SITE-0128,"City_36, Australia",Australia,,Dry/Arid,Truck Stop,Extended (18-20 hrs),46222,7,Yes,Yes,APAC Regional,14,Manager_268
+SITE-0129,"City_58, WA",USA,WA,Temperate,Truck Stop,Extended (18-20 hrs),64751,11,Yes,Yes,EPA + WA Environmental,12,Manager_157
+SITE-0130,"City_37, Canada",Canada,,Temperate,Highway Travel Center,Extended (18-20 hrs),65129,12,Yes,Yes,Environment Canada,,Manager_51
+SITE-0131,"City_49, India",India,,Dry/Arid,Urban Fuel Station,Standard (12-16 hrs),21279,6,No,No,APAC Regional,7,Manager_81
+SITE-0132,"City_16, Mexico",Mexico,,Tropical,Fleet Fueling,Standard (12-16 hrs),9001,4,Yes,Yes,LATAM Regional,6,
+SITE-0133,"City_29, Canada",Canada,,Continental,Urban Fuel Station,24/7,41361,8,No,No,Environment Canada,16,
+SITE-0134,"City_19, UK",UK,,Continental,Urban Fuel Station,Standard (12-16 hrs),47347,8,Yes,Yes,EU Environmental Directive,8,
+SITE-0135,"City_15, UAE",UAE,,Temperate,Urban Fuel Station,Standard (12-16 hrs),37550,7,Yes,Yes,Local Environmental Authority,10,Manager_102
+SITE-0136,"City_15, AZ",USA,AZ,Continental,Urban Fuel Station,24/7,70018,12,No,No,EPA + AZ Environmental,14,Manager_73
+SITE-0137,"City_5, India",India,,Tropical,Highway Travel Center,Extended (18-20 hrs),77813,8,Yes,Yes,APAC Regional,10,Manager_292
+SITE-0138,"City_57, MI",USA,MI,Dry/Arid,Urban Fuel Station,Extended (18-20 hrs),22223,6,No,No,EPA + MI Environmental,10,Manager_140
+SITE-0139,"City_70, IN",USA,IN,Temperate,Urban Fuel Station,Standard (12-16 hrs),19725,5,No,Yes,EPA + IN Environmental,9,
+SITE-0140,"City_28, Spain",Spain,,Temperate,Highway Travel Center,Extended (18-20 hrs),49513,8,Yes,Yes,EU Environmental Directive,10,
+SITE-0141,"City_15, Germany",Germany,,Temperate,Highway Travel Center,Extended (18-20 hrs),33897,8,Yes,Yes,EU Environmental Directive,12,Manager_11
+SITE-0142,"City_74, NC",USA,NC,Temperate,Truck Stop,24/7,39855,6,Yes,Yes,EPA + NC Environmental,14,Manager_227
+SITE-0143,"City_24, NC",USA,NC,Temperate,Urban Fuel Station,Standard (12-16 hrs),10435,6,Yes,Yes,EPA + NC Environmental,8,Manager_241
+SITE-0144,"City_23, Australia",Australia,,Continental,Urban Fuel Station,Extended (18-20 hrs),17250,5,No,No,APAC Regional,13,Manager_83
+SITE-0145,"City_53, NJ",USA,NJ,Dry/Arid,Highway Travel Center,24/7,63666,11,Yes,Yes,EPA + NJ Environmental,18,Manager_282
+SITE-0146,"City_59, TX",USA,TX,Temperate,Highway Travel Center,24/7,77880,8,Yes,Yes,EPA + TX Environmental,17,Manager_207
+SITE-0147,"City_33, France",France,,Temperate,Urban Fuel Station,24/7,17443,4,No,No,EU Environmental Directive,20,Manager_28
+SITE-0148,"City_13, Australia",Australia,,Temperate,Highway Travel Center,Extended (18-20 hrs),55703,8,Yes,Yes,APAC Regional,14,Manager_227
+SITE-0149,"City_27, TX",USA,TX,Continental,Fleet Fueling,Extended (18-20 hrs),44164,7,Yes,Yes,EPA + TX Environmental,10,Manager_249
+SITE-0150,"City_8, France",France,,Temperate,Urban Fuel Station,Extended (18-20 hrs),17142,4,No,Yes,EU Environmental Directive,12,Manager_82
+SITE-0151,"City_20, Mexico",Mexico,,Dry/Arid,Fleet Fueling,Extended (18-20 hrs),10413,6,Yes,Yes,LATAM Regional,,Manager_116
+SITE-0152,"City_8, Germany",Germany,,Temperate,Urban Fuel Station,Extended (18-20 hrs),100496,11,No,No,EU Environmental Directive,13,Manager_256
+SITE-0153,"City_66, MI",USA,MI,Tropical,Urban Fuel Station,Extended (18-20 hrs),43681,8,Yes,Yes,EPA + MI Environmental,14,Manager_242
+SITE-0154,"City_16, Australia",Australia,,Polar/Cold,Urban Fuel Station,Standard (12-16 hrs),13015,5,Yes,Yes,APAC Regional,8,Manager_261
+SITE-0155,"City_9, PA",USA,PA,Continental,Urban Fuel Station,24/7,40843,7,No,No,EPA + PA Environmental,18,Manager_260
+SITE-0156,"City_1, NC",USA,NC,Tropical,Fleet Fueling,Extended (18-20 hrs),20190,7,Yes,Yes,EPA + NC Environmental,14,Manager_251
+SITE-0157,"City_10, Brazil",Brazil,,Dry/Arid,Fleet Fueling,24/7,98645,11,Yes,Yes,LATAM Regional,17,Manager_279
+SITE-0158,"City_59, WA",USA,WA,Temperate,Highway Travel Center,Extended (18-20 hrs),66744,10,Yes,Yes,EPA + WA Environmental,13,Manager_197
+SITE-0159,"City_100, GA",USA,GA,Continental,Urban Fuel Station,24/7,40621,7,Yes,Yes,EPA + GA Environmental,,Manager_196
+SITE-0160,"City_85, WA",USA,WA,Continental,Urban Fuel Station,Extended (18-20 hrs),23081,8,No,No,EPA + WA Environmental,11,Manager_65
+SITE-0161,"City_33, Japan",Japan,,Continental,Urban Fuel Station,24/7,52288,8,No,Yes,APAC Regional,13,Manager_226
+SITE-0162,"City_7, Germany",Germany,,Temperate,Truck Stop,24/7,14595,6,Yes,Yes,EU Environmental Directive,12,Manager_210
+SITE-0163,"City_10, PA",USA,PA,Temperate,Truck Stop,Standard (12-16 hrs),14260,5,Yes,Yes,EPA + PA Environmental,7,Manager_204
+SITE-0164,"City_42, UK",UK,,Temperate,Urban Fuel Station,Standard (12-16 hrs),28560,6,Yes,Yes,EU Environmental Directive,10,Manager_195
+SITE-0165,"City_21, India",India,,Tropical,Urban Fuel Station,Extended (18-20 hrs),34729,8,No,No,APAC Regional,14,Manager_278
+SITE-0166,"City_3, France",France,,Temperate,Truck Stop,Extended (18-20 hrs),52701,8,Yes,Yes,EU Environmental Directive,,Manager_148
+SITE-0167,"City_96, GA",USA,GA,Temperate,Urban Fuel Station,24/7,46993,6,No,Yes,EPA + GA Environmental,13,Manager_52
+SITE-0168,"City_29, UK",UK,,Temperate,Airport Fuel Facility,Standard (12-16 hrs),41134,6,No,No,EU Environmental Directive,5,
+SITE-0169,"City_4, Australia",Australia,,Continental,Truck Stop,24/7,63765,10,Yes,Yes,APAC Regional,18,Manager_272
+SITE-0170,"City_73, AZ",USA,AZ,Dry/Arid,Truck Stop,24/7,26645,8,Yes,Yes,EPA + AZ Environmental,14,Manager_196
+SITE-0171,"City_88, WI",USA,WI,Continental,Truck Stop,Standard (12-16 hrs),32463,6,Yes,Yes,EPA + WI Environmental,9,Manager_237
+SITE-0172,"City_59, NC",USA,NC,Temperate,Truck Stop,Standard (12-16 hrs),27893,7,Yes,Yes,EPA + NC Environmental,8,Manager_280
+SITE-0173,"City_10, IL",USA,IL,Tropical,Truck Stop,Standard (12-16 hrs),38153,7,Yes,Yes,EPA + IL Environmental,9,Manager_218
+SITE-0174,"City_45, Spain",Spain,,Temperate,Urban Fuel Station,Extended (18-20 hrs),68822,10,No,No,EU Environmental Directive,10,Manager_197
+SITE-0175,"City_31, Brazil",Brazil,,Polar/Cold,Truck Stop,Extended (18-20 hrs),27797,6,Yes,Yes,LATAM Regional,12,Manager_152
+SITE-0176,"City_3, MI",USA,MI,Dry/Arid,Urban Fuel Station,24/7,86858,11,Yes,Yes,EPA + MI Environmental,12,Manager_255
+SITE-0177,"City_100, MI",USA,MI,Tropical,Urban Fuel Station,Standard (12-16 hrs),11382,4,No,No,EPA + MI Environmental,7,Manager_98
+SITE-0178,"City_33, WI",USA,WI,Temperate,Fleet Fueling,Standard (12-16 hrs),17598,6,Yes,Yes,EPA + WI Environmental,10,Manager_71
+SITE-0179,"City_81, NY",USA,NY,Temperate,Highway Travel Center,Extended (18-20 hrs),73149,8,Yes,Yes,EPA + NY DEP (Strict),11,
+SITE-0180,"City_94, VA",USA,VA,Temperate,Truck Stop,24/7,96053,9,Yes,Yes,EPA + VA Environmental,16,Manager_213
+SITE-0181,"City_26, IL",USA,IL,Dry/Arid,Truck Stop,Standard (12-16 hrs),29026,6,Yes,Yes,EPA + IL Environmental,7,Manager_140
+SITE-0182,"City_33, IL",USA,IL,Continental,Urban Fuel Station,Extended (18-20 hrs),17959,5,No,No,EPA + IL Environmental,10,Manager_174
+SITE-0183,"City_8, Canada",Canada,,Temperate,Fleet Fueling,Extended (18-20 hrs),29216,7,Yes,Yes,Environment Canada,9,Manager_116
+SITE-0184,"City_44, South Africa",South Africa,,Continental,Truck Stop,Standard (12-16 hrs),51548,8,Yes,Yes,Local Environmental Authority,8,Manager_286
+SITE-0185,"City_24, Canada",Canada,,Temperate,Truck Stop,Extended (18-20 hrs),12719,4,Yes,Yes,Environment Canada,8,Manager_64
+SITE-0186,"City_48, MA",USA,MA,Dry/Arid,Truck Stop,Extended (18-20 hrs),17078,6,Yes,Yes,EPA + MA DEP (Strict),10,Manager_191
+SITE-0187,"City_87, NY",USA,NY,Continental,Fleet Fueling,Standard (12-16 hrs),5000,4,Yes,Yes,EPA + NY DEP (Strict),9,Manager_288
+SITE-0188,"City_79, NJ",USA,NJ,Temperate,Urban Fuel Station,Standard (12-16 hrs),21544,6,No,No,EPA + NJ Environmental,10,Manager_155
+SITE-0189,"City_42, Mexico",Mexico,,Temperate,Truck Stop,Standard (12-16 hrs),46321,7,Yes,Yes,LATAM Regional,5,Manager_156
+SITE-0190,"City_32, UK",UK,,Temperate,Highway Travel Center,Extended (18-20 hrs),55770,6,Yes,Yes,EU Environmental Directive,12,Manager_233
+SITE-0191,"City_24, Brazil",Brazil,,Temperate,Urban Fuel Station,Standard (12-16 hrs),29080,8,No,No,LATAM Regional,10,Manager_215
+SITE-0192,"City_38, Canada",Canada,,Tropical,Truck Stop,Extended (18-20 hrs),22023,8,Yes,Yes,Environment Canada,11,Manager_251
+SITE-0193,"City_40, UAE",UAE,,Dry/Arid,Truck Stop,Extended (18-20 hrs),57067,7,Yes,Yes,Local Environmental Authority,10,
+SITE-0194,"City_28, VA",USA,VA,Continental,Airport Fuel Facility,Standard (12-16 hrs),16152,5,No,No,EPA + VA Environmental,6,Manager_51
+SITE-0195,"City_44, Japan",Japan,,Dry/Arid,Urban Fuel Station,24/7,40349,7,No,Yes,APAC Regional,17,
+SITE-0196,"City_18, Canada",Canada,,Continental,Highway Travel Center,Extended (18-20 hrs),46402,6,Yes,Yes,Environment Canada,14,Manager_47
+SITE-0197,"City_43, Brazil",Brazil,,Continental,Highway Travel Center,24/7,45263,6,Yes,Yes,LATAM Regional,12,
+SITE-0198,"City_32, NJ",USA,NJ,Temperate,Truck Stop,Standard (12-16 hrs),26489,6,Yes,Yes,EPA + NJ Environmental,6,
+SITE-0199,"City_27, MO",USA,MO,Temperate,Truck Stop,Standard (12-16 hrs),17362,6,Yes,Yes,EPA + MO Environmental,6,Manager_76
+SITE-0200,"City_1, WI",USA,WI,Dry/Arid,Truck Stop,Standard (12-16 hrs),32642,7,Yes,Yes,EPA + WI Environmental,6,Manager_277
