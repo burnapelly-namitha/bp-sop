@@ -8,6 +8,7 @@ import {
   FileText,
   Boxes,
   ClipboardCheck,
+  FileInput,
 } from "lucide-react"
 import {
   SidebarGroup,
@@ -25,6 +26,7 @@ const iconMap = {
   FileText,
   Boxes,
   ClipboardCheck,
+  FileInput,
 }
 
 export function SidebarContent() {

@@ -23,6 +23,7 @@ import {
   X,
   ClipboardCheck,
   HelpCircle,
+  FileInput,
 } from "lucide-react";
 
 const navigation = [
@@ -32,6 +33,7 @@ const navigation = [
   { name: "SOPs", href: "/sops", icon: FileText },
   { name: "Reviews", href: "/reviews", icon: ClipboardCheck },
   { name: "Documents", href: "/documents", icon: FolderOpen },
+  { name: "Ingest Report", href: "/ingest", icon: FileInput },
   { name: "Batch Operations", href: "/batch", icon: Layers },
   { name: "Reports", href: "/reports", icon: BarChart3 },
 ];

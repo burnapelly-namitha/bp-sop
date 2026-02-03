@@ -552,6 +552,101 @@ export default defineSchema({
     .index("by_conversation", ["conversationId"]),
 
   // ==========================================================================
+  // INGEST REPORTS - Utility report ingestion tracking
+  // ==========================================================================
+  ingestReports: defineTable({
+    name: v.string(),
+
+    // File info
+    fileId: v.id("_storage"),
+    fileName: v.string(),
+    fileSize: v.number(),
+    totalPages: v.number(),
+
+    // Extracted site info (from page 1)
+    extractedAddress: v.optional(v.object({
+      raw: v.string(),
+      parsed: v.object({
+        address: v.string(),
+        city: v.string(),
+        state: v.string(),
+        country: v.string(),
+        zipCode: v.optional(v.string()),
+      }),
+      confidence: v.number(),
+    })),
+
+    // Associated site (set after user verification)
+    siteId: v.optional(v.id("sites")),
+    siteCreatedFromIngest: v.boolean(),
+
+    // Processing status
+    status: v.union(
+      v.literal("uploaded"),
+      v.literal("extracting_address"),
+      v.literal("pending_site_verification"),
+      v.literal("extracting_assets"),
+      v.literal("pending_asset_review"),
+      v.literal("completed"),
+      v.literal("failed")
+    ),
+
+    // Progress tracking
+    progress: v.object({
+      currentPage: v.number(),
+      totalPages: v.number(),
+      assetsExtracted: v.number(),
+    }),
+
+    // Error handling
+    processingError: v.optional(v.string()),
+
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_status", ["status"])
+    .index("by_site", ["siteId"])
+    .index("by_created", ["createdAt"]),
+
+  // ==========================================================================
+  // INGEST REPORT ASSETS - Extracted assets from utility reports
+  // ==========================================================================
+  ingestReportAssets: defineTable({
+    ingestReportId: v.id("ingestReports"),
+    pageNumber: v.number(),
+
+    // Raw extraction
+    rawTitle: v.string(),
+    rawManufacturer: v.optional(v.string()),
+
+    // AI-classified data
+    suggestedName: v.string(),
+    suggestedEquipmentClass: v.string(),
+    suggestedManufacturer: v.string(),
+    classificationConfidence: v.number(),
+
+    // User-modified data (after review)
+    finalName: v.optional(v.string()),
+    finalEquipmentClass: v.optional(v.string()),
+    finalManufacturer: v.optional(v.string()),
+
+    // Status
+    status: v.union(
+      v.literal("extracted"),
+      v.literal("selected_for_sop"),
+      v.literal("asset_created"),
+      v.literal("skipped")
+    ),
+
+    // Reference to created asset (if any)
+    createdAssetId: v.optional(v.id("assets")),
+
+    createdAt: v.number(),
+  })
+    .index("by_report", ["ingestReportId"])
+    .index("by_status", ["status"]),
+
+  // ==========================================================================
   // USERS - User profiles and roles
   // ==========================================================================
   users: defineTable({

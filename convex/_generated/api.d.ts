@@ -24,6 +24,9 @@ import type * as generation_documentProcessor from "../generation/documentProces
 import type * as generation_jobs from "../generation/jobs.js";
 import type * as generation_orchestrator from "../generation/orchestrator.js";
 import type * as generation_rag from "../generation/rag.js";
+import type * as ingestProcessor from "../ingestProcessor.js";
+import type * as ingestReportAssets from "../ingestReportAssets.js";
+import type * as ingestReports from "../ingestReports.js";
 import type * as inventoryItems from "../inventoryItems.js";
 import type * as reviews from "../reviews.js";
 import type * as seed from "../seed.js";
@@ -54,6 +57,9 @@ declare const fullApi: ApiFromModules<{
   "generation/jobs": typeof generation_jobs;
   "generation/orchestrator": typeof generation_orchestrator;
   "generation/rag": typeof generation_rag;
+  ingestProcessor: typeof ingestProcessor;
+  ingestReportAssets: typeof ingestReportAssets;
+  ingestReports: typeof ingestReports;
   inventoryItems: typeof inventoryItems;
   reviews: typeof reviews;
   seed: typeof seed;

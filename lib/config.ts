@@ -34,6 +34,11 @@ export const navigationItems = [
     href: "/asset-catalog",
     icon: "Boxes",
   },
+  {
+    label: "Ingest Report",
+    href: "/ingest",
+    icon: "FileInput",
+  },
 ] as const
 
 export type NavigationItem = (typeof navigationItems)[number]
