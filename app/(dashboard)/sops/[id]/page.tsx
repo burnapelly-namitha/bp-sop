@@ -40,6 +40,14 @@ interface SOPEmergencyProcedure {
   action: string;
 }
 
+interface SOPReference {
+  id: string;
+  type: string;
+  source: string;
+  section?: string;
+  page?: number;
+}
+
 interface SOPReview {
   _id: string;
   stage: string;
@@ -100,6 +108,8 @@ import {
   Loader2,
   FileCheck,
   ClipboardList,
+  ClipboardCheck,
+  BookOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -225,19 +235,34 @@ export default function SOPDetailPage() {
             <ArrowLeft className="h-5 w-5" />
           </Link>
         </Button>
-        <div className="flex-1">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold">{sop.content.title || sop.sopNumber}</h1>
-            <Badge className={cn(statusColor[sop.status as keyof typeof statusColor])}>
-              {sop.status.replace("_", " ")}
+        <div className="flex-1 min-w-0">
+          <h1 className="text-2xl font-bold">{sop.content.title || sop.sopNumber}</h1>
+          <div className="flex items-center gap-3 mt-1">
+            <p className="text-muted-foreground">{sop.sopNumber} • Version {sop.version}</p>
+            <Badge className={cn("capitalize", statusColor[sop.status as keyof typeof statusColor])}>
+              {sop.status.replace(/_/g, " ")}
             </Badge>
             <Badge className={cn(riskColor[sop.riskTier as keyof typeof riskColor])}>
-              {sop.riskTier} Risk
+              {sop.riskTier.charAt(0) + sop.riskTier.slice(1).toLowerCase()} Risk
             </Badge>
           </div>
-          <p className="text-muted-foreground">{sop.sopNumber} • Version {sop.version}</p>
         </div>
         <div className="flex gap-2">
+          {/* Review button - show if there's a pending review */}
+          {sop.reviews && sop.reviews.length > 0 && (() => {
+            const pendingReview = sop.reviews.find((r: SOPReview) => !r.decision);
+            if (pendingReview) {
+              return (
+                <Button asChild>
+                  <Link href={`/reviews/${pendingReview._id}`}>
+                    <ClipboardCheck className="mr-2 h-4 w-4" />
+                    Review SOP
+                  </Link>
+                </Button>
+              );
+            }
+            return null;
+          })()}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" disabled={isExporting}>
@@ -514,6 +539,47 @@ export default function SOPDetailPage() {
               </CardContent>
             </Card>
           )}
+
+          {/* References */}
+          {sop.content.references && sop.content.references.length > 0 && (() => {
+            // Deduplicate references by source + type
+            const uniqueRefs = sop.content.references.reduce((acc: SOPReference[], ref: SOPReference) => {
+              const key = `${ref.source}|${ref.type}`;
+              if (!acc.some(r => `${r.source}|${r.type}` === key)) {
+                acc.push(ref);
+              }
+              return acc;
+            }, []);
+
+            return (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BookOpen className="h-5 w-5" />
+                    References
+                  </CardTitle>
+                  <CardDescription>
+                    Source documents used in generating this SOP ({sop.content.references.length} citations from {uniqueRefs.length} source{uniqueRefs.length !== 1 ? 's' : ''})
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    {uniqueRefs.map((ref: SOPReference, index: number) => (
+                      <div key={ref.id || index} className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
+                        <Badge variant="outline" className="capitalize shrink-0">
+                          {ref.type.replace(/_/g, " ")}
+                        </Badge>
+                        <span className="font-medium">{ref.source}</span>
+                        {ref.section && (
+                          <span className="text-muted-foreground text-sm">— {ref.section}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })()}
         </TabsContent>
 
         {/* Reviews Tab */}

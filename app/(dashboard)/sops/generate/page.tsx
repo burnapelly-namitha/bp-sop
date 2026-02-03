@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useAction } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Id, Doc } from "@/convex/_generated/dataModel";
@@ -46,11 +46,18 @@ const STEPS = [
 
 export default function GenerateSOPPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // Read URL params for pre-filling
+  const urlSiteId = searchParams.get("siteId") as Id<"sites"> | null;
+  const urlAssetId = searchParams.get("assetId") as Id<"assets"> | null;
+
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedSiteId, setSelectedSiteId] = useState<Id<"sites"> | null>(null);
   const [selectedAssetId, setSelectedAssetId] = useState<Id<"assets"> | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<Id<"taskTemplates"> | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [initialized, setInitialized] = useState(false);
   const { setContext, setSopContext } = useChatContext();
 
   // Set chat context for generation help
@@ -62,6 +69,24 @@ export default function GenerateSOPPage() {
       setContext("general");
     };
   }, [setContext, setSopContext]);
+
+  // Initialize from URL params (only once)
+  useEffect(() => {
+    if (initialized) return;
+
+    if (urlSiteId && urlAssetId) {
+      setSelectedSiteId(urlSiteId);
+      setSelectedAssetId(urlAssetId);
+      setCurrentStep(3); // Jump to task selection
+      setInitialized(true);
+    } else if (urlSiteId) {
+      setSelectedSiteId(urlSiteId);
+      setCurrentStep(2); // Jump to asset selection
+      setInitialized(true);
+    } else {
+      setInitialized(true);
+    }
+  }, [urlSiteId, urlAssetId, initialized]);
 
   // Queries
   const sites = useQuery(api.sites.list, {});

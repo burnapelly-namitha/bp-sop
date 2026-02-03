@@ -31,7 +31,11 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Sparkles,
+  Search,
+  MapPin,
 } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AssetFormDialog } from "@/components/assets/AssetFormDialog";
 import {
@@ -62,12 +66,30 @@ import {
 
 type StatusFilter = "operational" | "warning" | "critical" | "offline" | undefined;
 
+const EQUIPMENT_CLASSES = [
+  { value: "fuel_dispenser", label: "Fuel Dispenser" },
+  { value: "atg_system", label: "ATG System" },
+  { value: "electrical_panel", label: "Electrical Panel" },
+  { value: "tank", label: "Tank" },
+  { value: "pump", label: "Pump" },
+  { value: "generator", label: "Generator" },
+  { value: "vapor_recovery", label: "Vapor Recovery" },
+  { value: "pos_system", label: "POS System" },
+  { value: "tank_monitor", label: "Tank Monitor" },
+  { value: "lighting", label: "Lighting" },
+  { value: "hvac", label: "HVAC" },
+  { value: "fire_suppression", label: "Fire Suppression" },
+];
+
 export default function AssetsPage() {
   const searchParams = useSearchParams();
   const siteIdParam = searchParams.get("siteId") as Id<"sites"> | null;
 
   const [filterSiteId, setFilterSiteId] = useState<string>(siteIdParam || "all");
   const [filterStatus, setFilterStatus] = useState<string>("all");
+  const [filterEquipmentClass, setFilterEquipmentClass] = useState<string>("all");
+  const [filterLocation, setFilterLocation] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [cursor, setCursor] = useState<string | undefined>(undefined);
   const [cursorHistory, setCursorHistory] = useState<(string | undefined)[]>([]);
 
@@ -100,7 +122,46 @@ export default function AssetsPage() {
     setCursorHistory([]);
   }, [filterSiteId, filterStatus]);
 
-  const filteredAssets = assetsResult?.assets;
+  // Get unique locations from sites for the location filter
+  const uniqueLocations = sites
+    ? [...new Set(sites.map((site) => `${site.location.city}, ${site.location.state}`))]
+        .sort()
+    : [];
+
+  // Apply client-side filters for equipment class, location, and search
+  const filteredAssets = assetsResult?.assets.filter((asset) => {
+    // Equipment class filter
+    if (filterEquipmentClass !== "all" && asset.equipmentClass !== filterEquipmentClass) {
+      return false;
+    }
+
+    // Location filter (based on site's city, state)
+    if (filterLocation !== "all") {
+      const site = sites?.find((s) => s._id === asset.siteId);
+      if (site) {
+        const assetLocation = `${site.location.city}, ${site.location.state}`;
+        if (assetLocation !== filterLocation) {
+          return false;
+        }
+      }
+    }
+
+    // Search filter (search in name, asset tag, manufacturer, model)
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      const matchesSearch =
+        asset.name.toLowerCase().includes(query) ||
+        asset.assetTag.toLowerCase().includes(query) ||
+        asset.manufacturer.toLowerCase().includes(query) ||
+        asset.model.toLowerCase().includes(query) ||
+        asset.equipmentClass.replace(/_/g, " ").toLowerCase().includes(query);
+      if (!matchesSearch) {
+        return false;
+      }
+    }
+
+    return true;
+  });
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -159,9 +220,17 @@ export default function AssetsPage() {
   const clearFilters = () => {
     setFilterSiteId("all");
     setFilterStatus("all");
+    setFilterEquipmentClass("all");
+    setFilterLocation("all");
+    setSearchQuery("");
   };
 
-  const hasFilters = filterSiteId !== "all" || filterStatus !== "all";
+  const hasFilters =
+    filterSiteId !== "all" ||
+    filterStatus !== "all" ||
+    filterEquipmentClass !== "all" ||
+    filterLocation !== "all" ||
+    searchQuery.trim() !== "";
 
   return (
     <div className="space-y-8">
@@ -188,7 +257,21 @@ export default function AssetsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
+          {/* All filters in one row, wrapping on smaller screens */}
           <div className="flex flex-wrap gap-4 items-end">
+            {/* Search bar */}
+            <div className="space-y-1.5 flex-1 min-w-[200px]">
+              <label className="text-sm text-muted-foreground">Search</label>
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  placeholder="Name, tag, manufacturer..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-9"
+                />
+              </div>
+            </div>
             <div className="space-y-1.5">
               <label className="text-sm text-muted-foreground">Site</label>
               <Select value={filterSiteId} onValueChange={setFilterSiteId}>
@@ -200,6 +283,41 @@ export default function AssetsPage() {
                   {sites?.map((site) => (
                     <SelectItem key={site._id} value={site._id}>
                       {site.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-sm text-muted-foreground">Equipment Type</label>
+              <Select value={filterEquipmentClass} onValueChange={setFilterEquipmentClass}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="All types" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All types</SelectItem>
+                  {EQUIPMENT_CLASSES.map((ec) => (
+                    <SelectItem key={ec.value} value={ec.value}>
+                      {ec.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-sm text-muted-foreground flex items-center gap-1">
+                <MapPin className="h-3 w-3" />
+                Location
+              </label>
+              <Select value={filterLocation} onValueChange={setFilterLocation}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="All locations" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All locations</SelectItem>
+                  {uniqueLocations.map((location) => (
+                    <SelectItem key={location} value={location}>
+                      {location}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -528,13 +646,22 @@ export default function AssetsPage() {
                 {/* Actions */}
                 <div className="p-4 pt-0 flex gap-2">
                   <Button
-                    variant="outline"
+                    variant="default"
                     size="sm"
                     className="flex-1"
+                    asChild
+                  >
+                    <Link href={`/sops/generate?siteId=${asset.siteId}&assetId=${asset._id}`}>
+                      <Sparkles className="mr-2 h-4 w-4" />
+                      Generate SOP
+                    </Link>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
                     onClick={() => handleEdit(asset)}
                   >
-                    <Settings className="mr-2 h-4 w-4" />
-                    Edit
+                    <Settings className="h-4 w-4" />
                   </Button>
                   <Button
                     variant="outline"

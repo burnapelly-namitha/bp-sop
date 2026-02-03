@@ -21,6 +21,7 @@ import {
   BarChart3,
   MessageSquare,
   X,
+  ClipboardCheck,
 } from "lucide-react";
 
 const navigation = [
@@ -28,6 +29,7 @@ const navigation = [
   { name: "Sites", href: "/sites", icon: Building2 },
   { name: "Assets", href: "/assets", icon: Boxes },
   { name: "SOPs", href: "/sops", icon: FileText },
+  { name: "Reviews", href: "/reviews", icon: ClipboardCheck },
   { name: "Documents", href: "/documents", icon: FolderOpen },
   { name: "Batch Operations", href: "/batch", icon: Layers },
   { name: "Reports", href: "/reports", icon: BarChart3 },
