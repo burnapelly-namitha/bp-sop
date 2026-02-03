@@ -22,6 +22,7 @@ import {
   MessageSquare,
   X,
   ClipboardCheck,
+  HelpCircle,
 } from "lucide-react";
 
 const navigation = [
@@ -155,6 +156,11 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
             >
               <MessageSquare className="h-4 w-4" />
               <span className="hidden sm:inline">SOP Assistant</span>
+            </Button>
+            <Button variant="ghost" size="icon" asChild>
+              <Link href="/help">
+                <HelpCircle className="h-5 w-5" />
+              </Link>
             </Button>
             <ThemeToggle />
           </div>
