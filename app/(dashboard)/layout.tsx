@@ -1,14 +1,14 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { ChatSidebar } from "@/components/layout/chat-sidebar";
-import { ChatProvider, useChatContext } from "@/components/layout/chat-context";
+import { useState } from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "@/components/theme/theme-toggle"
+import { ChatSidebar } from "@/components/layout/chat-sidebar"
+import { ChatProvider, useChatContext } from "@/components/layout/chat-context"
 import {
   Building2,
   Boxes,
@@ -24,7 +24,8 @@ import {
   ClipboardCheck,
   HelpCircle,
   FileInput,
-} from "lucide-react";
+} from "lucide-react"
+import { SignOutButton } from "@clerk/nextjs"
 
 const navigation = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -36,16 +37,21 @@ const navigation = [
   { name: "Ingest Report", href: "/ingest", icon: FileInput },
   { name: "Batch Operations", href: "/batch", icon: Layers },
   { name: "Reports", href: "/reports", icon: BarChart3 },
-];
+]
 
 const secondaryNavigation = [
   { name: "Settings", href: "/settings", icon: Settings },
-];
+]
 
 function DashboardContent({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { isOpen: chatOpen, setIsOpen: setChatOpen, context, sopContext } = useChatContext();
+  const pathname = usePathname()
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const {
+    isOpen: chatOpen,
+    setIsOpen: setChatOpen,
+    context,
+    sopContext,
+  } = useChatContext()
 
   return (
     <div className="flex h-screen bg-background">
@@ -60,7 +66,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-card border-r transition-transform lg:translate-x-0 lg:static",
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r bg-card transition-transform lg:static lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -89,7 +95,8 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
         {/* Navigation */}
         <nav className="flex-1 space-y-1 p-4">
           {navigation.map((item) => {
-            const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
+            const isActive =
+              pathname === item.href || pathname.startsWith(item.href + "/")
             return (
               <Link
                 key={item.name}
@@ -104,14 +111,14 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
                 <item.icon className="h-5 w-5" />
                 {item.name}
               </Link>
-            );
+            )
           })}
         </nav>
 
         {/* Secondary navigation */}
         <div className="border-t p-4">
           {secondaryNavigation.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = pathname === item.href
             return (
               <Link
                 key={item.name}
@@ -126,16 +133,21 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
                 <item.icon className="h-5 w-5" />
                 {item.name}
               </Link>
-            );
+            )
           })}
+          <SignOutButton>
+            <Button variant="destructive">Logout</Button>
+          </SignOutButton>
         </div>
       </aside>
 
       {/* Main content */}
-      <div className={cn(
-        "flex flex-1 flex-col overflow-hidden transition-all duration-300",
-        chatOpen ? "lg:mr-96" : ""
-      )}>
+      <div
+        className={cn(
+          "flex flex-1 flex-col overflow-hidden transition-all duration-300",
+          chatOpen ? "lg:mr-96" : ""
+        )}
+      >
         {/* Top bar */}
         <header className="flex h-16 items-center justify-between border-b bg-card px-4 lg:px-6">
           <Button
@@ -182,17 +194,17 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
         sopContext={sopContext}
       />
     </div>
-  );
+  )
 }
 
 export default function DashboardLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
   return (
     <ChatProvider>
       <DashboardContent>{children}</DashboardContent>
     </ChatProvider>
-  );
+  )
 }
