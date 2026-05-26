@@ -2,7 +2,7 @@
 // AI PROVIDER TYPES - Interfaces for swappable AI providers
 // ============================================================================
 
-import { z } from "zod";
+import { z } from "zod"
 
 // ==========================================================================
 // CORE INTERFACES
@@ -13,15 +13,15 @@ import { z } from "zod";
  */
 export interface GenerateOptions {
   /** Temperature for randomness (0.0 - 1.0) */
-  temperature?: number;
+  temperature?: number
   /** Maximum tokens to generate */
-  maxTokens?: number;
+  maxTokens?: number
   /** System prompt to set context */
-  systemPrompt?: string;
+  systemPrompt?: string
   /** Expected response format */
-  responseFormat?: "text" | "json";
+  responseFormat?: "text" | "json"
   /** Stop sequences */
-  stopSequences?: string[];
+  stopSequences?: string[]
 }
 
 /**
@@ -29,16 +29,16 @@ export interface GenerateOptions {
  */
 export interface GenerateResult {
   /** Generated text */
-  text: string;
+  text: string
   /** Token usage statistics */
   usage: {
-    inputTokens: number;
-    outputTokens: number;
-  };
+    inputTokens: number
+    outputTokens: number
+  }
   /** Reason generation stopped */
-  finishReason: "stop" | "length" | "content_filter" | "error";
+  finishReason: "stop" | "length" | "content_filter" | "error"
   /** Latency in milliseconds */
-  latencyMs?: number;
+  latencyMs?: number
 }
 
 /**
@@ -46,9 +46,9 @@ export interface GenerateResult {
  */
 export interface StructuredGenerateOptions<T> extends GenerateOptions {
   /** Zod schema for validation */
-  schema: z.ZodSchema<T>;
+  schema: z.ZodSchema<T>
   /** Description of expected output */
-  schemaDescription?: string;
+  schemaDescription?: string
 }
 
 /**
@@ -56,14 +56,17 @@ export interface StructuredGenerateOptions<T> extends GenerateOptions {
  */
 export interface AIProvider {
   /** Provider identifier */
-  readonly providerId: string;
+  readonly providerId: string
   /** Model identifier */
-  readonly modelId: string;
+  readonly modelId: string
 
   /**
    * Generate text from a prompt
    */
-  generateText(prompt: string, options?: GenerateOptions): Promise<GenerateResult>;
+  generateText(
+    prompt: string,
+    options?: GenerateOptions
+  ): Promise<GenerateResult>
 
   /**
    * Generate structured output matching a schema
@@ -71,17 +74,17 @@ export interface AIProvider {
   generateStructured<T>(
     prompt: string,
     options: StructuredGenerateOptions<T>
-  ): Promise<T>;
+  ): Promise<T>
 
   /**
    * Generate embedding vector for text
    */
-  generateEmbedding(text: string): Promise<number[]>;
+  generateEmbedding(text: string): Promise<number[]>
 
   /**
    * Generate embeddings for multiple texts (batch)
    */
-  generateEmbeddings(texts: string[]): Promise<number[][]>;
+  generateEmbeddings(texts: string[]): Promise<number[][]>
 }
 
 // ==========================================================================
@@ -93,17 +96,19 @@ export interface AIProvider {
  */
 export interface AIProviderConfig {
   /** Provider type */
-  provider: "gemini" | "openai" | "anthropic";
+  provider: "gemini" | "azure-openai" | "openai" | "anthropic"
   /** API key */
-  apiKey: string;
+  apiKey: string
+  /** API endpoint (for Azure OpenAI) */
+  endpoint?: string
   /** Model ID override */
-  modelId?: string;
+  modelId?: string
   /** Embedding model ID override */
-  embeddingModelId?: string;
+  embeddingModelId?: string
   /** Default temperature */
-  defaultTemperature?: number;
+  defaultTemperature?: number
   /** Default max tokens */
-  defaultMaxTokens?: number;
+  defaultMaxTokens?: number
 }
 
 // ==========================================================================
@@ -115,44 +120,47 @@ export interface AIProviderConfig {
  */
 export interface AgentContext {
   /** SOP ID being generated */
-  sopId: string;
+  sopId: string
   /** Site information */
   site: {
-    id: string;
-    name: string;
-    code: string;
-    climateZone: string;
-    jurisdictions: string[];
+    id: string
+    name: string
+    code: string
+    climateZone: string
+    jurisdictions: string[]
     operationalProfile: {
-      throughputTier: string;
-      operatingHours: string;
-    };
-  };
+      throughputTier: string
+      operatingHours: string
+    }
+  }
   /** Asset information */
   asset: {
-    id: string;
-    name: string;
-    equipmentClass: string;
-    manufacturer: string;
-    model: string;
-    hazardClasses: string[];
-    criticalityTier: string;
-  };
+    id: string
+    name: string
+    equipmentClass: string
+    manufacturer: string
+    model: string
+    hazardClasses: string[]
+    criticalityTier: string
+  }
   /** Task template information */
   task: {
-    id: string;
-    name: string;
-    description: string;
-    category: string;
-    safetyTags: string[];
-    isSafetyCritical: boolean;
-  };
+    id: string
+    name: string
+    description: string
+    category: string
+    safetyTags: string[]
+    isSafetyCritical: boolean
+  }
   /** Results from previous agents */
-  previousResults: Record<string, AgentResult>;
+  previousResults: Record<string, AgentResult>
   /** Function to retrieve relevant documents */
-  retrieveDocuments: (query: string, options?: RetrievalOptions) => Promise<RetrievedDocument[]>;
+  retrieveDocuments: (
+    query: string,
+    options?: RetrievalOptions
+  ) => Promise<RetrievedDocument[]>
   /** AI provider instance */
-  ai: AIProvider;
+  ai: AIProvider
 }
 
 /**
@@ -160,15 +168,15 @@ export interface AgentContext {
  */
 export interface RetrievalOptions {
   /** Document types to include */
-  documentTypes?: string[];
+  documentTypes?: string[]
   /** Equipment classes to filter by */
-  equipmentClasses?: string[];
+  equipmentClasses?: string[]
   /** Jurisdictions to filter by */
-  jurisdictions?: string[];
+  jurisdictions?: string[]
   /** Maximum results to return */
-  limit?: number;
+  limit?: number
   /** Minimum similarity score */
-  minScore?: number;
+  minScore?: number
 }
 
 /**
@@ -176,21 +184,21 @@ export interface RetrievalOptions {
  */
 export interface RetrievedDocument {
   /** Document ID */
-  documentId: string;
+  documentId: string
   /** Chunk ID */
-  chunkId: string;
+  chunkId: string
   /** Content text */
-  content: string;
+  content: string
   /** Citation information */
   citation: {
-    source: string;
-    page?: number;
-    section?: string;
-  };
+    source: string
+    page?: number
+    section?: string
+  }
   /** Similarity score */
-  score: number;
+  score: number
   /** Content type */
-  contentType: string;
+  contentType: string
 }
 
 /**
@@ -198,21 +206,21 @@ export interface RetrievedDocument {
  */
 export interface AIDecision {
   /** Type of decision */
-  type: string;
+  type: string
   /** Decision made */
-  decision: string;
+  decision: string
   /** Rationale for decision */
-  rationale: string;
+  rationale: string
   /** Confidence score (0.0 - 1.0) */
-  confidence: number;
+  confidence: number
   /** Evidence references */
-  evidenceIds: string[];
+  evidenceIds: string[]
   /** Summary of evidence */
-  evidenceSummary: string;
+  evidenceSummary: string
   /** Whether human validation is needed */
-  requiresHumanValidation: boolean;
+  requiresHumanValidation: boolean
   /** Reason for needing validation */
-  validationReason?: string;
+  validationReason?: string
 }
 
 /**
@@ -220,23 +228,23 @@ export interface AIDecision {
  */
 export interface AgentResult {
   /** Whether execution succeeded */
-  success: boolean;
+  success: boolean
   /** Agent-specific output data */
-  data: unknown;
+  data: unknown
   /** Decisions made during execution */
-  decisions: AIDecision[];
+  decisions: AIDecision[]
   /** Citations used */
   citations: {
-    id: string;
-    documentId: string;
-    page?: number;
-    section?: string;
-    snippet: string;
-  }[];
+    id: string
+    documentId: string
+    page?: number
+    section?: string
+    snippet: string
+  }[]
   /** Any errors encountered */
-  errors?: string[];
+  errors?: string[]
   /** Execution time in ms */
-  executionTimeMs?: number;
+  executionTimeMs?: number
 }
 
 /**
@@ -244,16 +252,16 @@ export interface AgentResult {
  */
 export interface SOPAgent {
   /** Agent name */
-  readonly name: string;
+  readonly name: string
   /** Agent version */
-  readonly version: string;
+  readonly version: string
   /** Agent description */
-  readonly description: string;
+  readonly description: string
 
   /**
    * Execute the agent
    */
-  execute(context: AgentContext): Promise<AgentResult>;
+  execute(context: AgentContext): Promise<AgentResult>
 }
 
 // ==========================================================================
@@ -265,15 +273,15 @@ export interface SOPAgent {
  */
 export interface PromptTemplate {
   /** Template ID */
-  id: string;
+  id: string
   /** Template version */
-  version: string;
+  version: string
   /** System prompt */
-  systemPrompt: string;
+  systemPrompt: string
   /** User prompt template (with {{variables}}) */
-  userPromptTemplate: string;
+  userPromptTemplate: string
   /** Expected output schema description */
-  outputSchema?: string;
+  outputSchema?: string
 }
 
 /**
@@ -281,9 +289,9 @@ export interface PromptTemplate {
  */
 export interface CompiledPrompt {
   /** System prompt */
-  system: string;
+  system: string
   /** User prompt */
-  user: string;
+  user: string
   /** Variables used */
-  variables: Record<string, unknown>;
+  variables: Record<string, unknown>
 }
